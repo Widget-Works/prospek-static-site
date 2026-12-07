@@ -32,7 +32,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     
-    <!-- Styles (assets/tokens.css = copy of the brand tokens; styles.css reads them) -->
+    <!-- Styles -->
     <link rel="stylesheet" href="assets/tokens.css">
     <link rel="stylesheet" href="styles.css">
 </head>
@@ -111,8 +111,8 @@
                         Chat WhatsApp dan Instagram dari pelanggan masuk ke satu inbox untuk timmu. Setiap chat bisa ditugaskan ke satu orang, punya status, dan bisa ditunda sampai waktunya follow-up.
                     </p>
                     <div class="hero-buttons animate-element">
-                        <a href="#trial" class="btn btn-primary btn-large" data-wa-code="WEB-HERO">Tanya lewat WhatsApp</a>
-                        <a href="#trial" class="btn btn-secondary btn-large">Minta trial</a>
+                        <a href="#trial" class="btn btn-primary btn-large" data-wa-code="WEB-HERO" data-wa-label="Tanya lewat WhatsApp">Minta trial</a>
+                        <a href="#trial" class="btn btn-secondary btn-large" data-wa-only hidden>Minta trial</a>
                     </div>
                     <div class="hero-features animate-element">
                         <div class="feature-item">
@@ -213,8 +213,7 @@
         </div>
     </section>
 
-    <!-- Video Section: feature videos (not yet produced). Live features only; sources: NAIK-KELAS-VALUE-MAP.md sections 1-7, TERMINOLOGY.md.
-         Each .video-frame has data-video-src (empty until the video exists) and data-video-poster. No autoplay; posters load lazily. -->
+    <!-- Feature videos. Each .video-frame has data-video-src (empty until the video exists) and data-video-poster. No autoplay; posters load lazily. -->
     <section class="videos section" id="video" aria-labelledby="video-title">
         <div class="container">
             <div class="section-header">
@@ -224,82 +223,82 @@
 
             <ul class="video-grid">
                 <li>
-                    <article class="video-card" data-feature="tugaskan-chat">
+                    <article class="video-card" data-video-id="V02">
                         <div class="video-frame" data-video-src="" data-video-poster="assets/video-poster-placeholder.svg">
                             <img src="assets/video-poster-placeholder.svg" alt="" width="360" height="640" loading="lazy" decoding="async">
                             <span class="video-soon">Segera</span>
                         </div>
-                        <h3 class="video-title">Tugaskan chat ke agen</h3>
+                        <h3 class="video-title">Setiap chat ada yang pegang</h3>
                         <p class="video-benefit">Tiap chat jelas ditangani siapa, tanpa tracker Excel terpisah.</p>
                     </article>
                 </li>
                 <li>
-                    <article class="video-card" data-feature="siapa-kirim-apa">
+                    <article class="video-card" data-video-id="V05">
                         <div class="video-frame" data-video-src="" data-video-poster="assets/video-poster-placeholder.svg">
                             <img src="assets/video-poster-placeholder.svg" alt="" width="360" height="640" loading="lazy" decoding="async">
                             <span class="video-soon">Segera</span>
                         </div>
-                        <h3 class="video-title">Lihat siapa kirim apa</h3>
-                        <p class="video-benefit">Pesan yang dikirim dari Prospek tercatat atas nama agennya, tanpa tanda tangan manual di chat.</p>
-                    </article>
-                </li>
-                <li>
-                    <article class="video-card" data-feature="catatan-internal">
-                        <div class="video-frame" data-video-src="" data-video-poster="assets/video-poster-placeholder.svg">
-                            <img src="assets/video-poster-placeholder.svg" alt="" width="360" height="640" loading="lazy" decoding="async">
-                            <span class="video-soon">Segera</span>
-                        </div>
-                        <h3 class="video-title">Catatan internal</h3>
-                        <p class="video-benefit">Tulis catatan serah-terima di chat, lalu tugaskan ke rekan berikutnya.</p>
-                    </article>
-                </li>
-                <li>
-                    <article class="video-card" data-feature="tunda-selesaikan">
-                        <div class="video-frame" data-video-src="" data-video-poster="assets/video-poster-placeholder.svg">
-                            <img src="assets/video-poster-placeholder.svg" alt="" width="360" height="640" loading="lazy" decoding="async">
-                            <span class="video-soon">Segera</span>
-                        </div>
-                        <h3 class="video-title">Tunda dan selesaikan</h3>
+                        <h3 class="video-title">Tunda: follow-up muncul lagi</h3>
                         <p class="video-benefit">Chat yang butuh follow-up bisa ditunda, lalu muncul lagi saat waktunya.</p>
                     </article>
                 </li>
                 <li>
-                    <article class="video-card" data-feature="data-pelanggan">
+                    <article class="video-card" data-video-id="V03">
+                        <div class="video-frame" data-video-src="" data-video-poster="assets/video-poster-placeholder.svg">
+                            <img src="assets/video-poster-placeholder.svg" alt="" width="360" height="640" loading="lazy" decoding="async">
+                            <span class="video-soon">Segera</span>
+                        </div>
+                        <h3 class="video-title">Siapa kirim apa</h3>
+                        <p class="video-benefit">Pesan yang dikirim dari Prospek tercatat atas nama agennya, tanpa tanda tangan manual di chat.</p>
+                    </article>
+                </li>
+                <li>
+                    <article class="video-card" data-video-id="V04">
+                        <div class="video-frame" data-video-src="" data-video-poster="assets/video-poster-placeholder.svg">
+                            <img src="assets/video-poster-placeholder.svg" alt="" width="360" height="640" loading="lazy" decoding="async">
+                            <span class="video-soon">Segera</span>
+                        </div>
+                        <h3 class="video-title">Serah terima tanpa grup WA</h3>
+                        <p class="video-benefit">Tulis catatan serah-terima di chat, lalu tugaskan ke rekan berikutnya.</p>
+                    </article>
+                </li>
+                <li>
+                    <article class="video-card" data-video-id="V06">
+                        <div class="video-frame" data-video-src="" data-video-poster="assets/video-poster-placeholder.svg">
+                            <img src="assets/video-poster-placeholder.svg" alt="" width="360" height="640" loading="lazy" decoding="async">
+                            <span class="video-soon">Segera</span>
+                        </div>
+                        <h3 class="video-title">Satu inbox WhatsApp + Instagram</h3>
+                        <p class="video-benefit">Chat WhatsApp dan Instagram DM masuk ke satu tempat, dipakai bersama satu tim.</p>
+                    </article>
+                </li>
+                <li>
+                    <article class="video-card" data-video-id="V07">
                         <div class="video-frame" data-video-src="" data-video-poster="assets/video-poster-placeholder.svg">
                             <img src="assets/video-poster-placeholder.svg" alt="" width="360" height="640" loading="lazy" decoding="async">
                             <span class="video-soon">Segera</span>
                         </div>
                         <h3 class="video-title">Data pelanggan di samping chat</h3>
-                        <p class="video-benefit">Isi Data Kustom di panel chat, langsung bisa dipakai sebagai filter.</p>
+                        <p class="video-benefit">Isi Data Kustom di panel chat, lalu pakai sebagai filter dan tampilan pipeline.</p>
                     </article>
                 </li>
                 <li>
-                    <article class="video-card" data-feature="pipeline">
+                    <article class="video-card" data-video-id="V10">
                         <div class="video-frame" data-video-src="" data-video-poster="assets/video-poster-placeholder.svg">
                             <img src="assets/video-poster-placeholder.svg" alt="" width="360" height="640" loading="lazy" decoding="async">
                             <span class="video-soon">Segera</span>
                         </div>
-                        <h3 class="video-title">Pipeline penjualan</h3>
-                        <p class="video-benefit">Lihat chat berdasarkan Data Kustom dalam tampilan pipeline.</p>
+                        <h3 class="video-title">Tautkan sekali, seluruh tim pakai</h3>
+                        <p class="video-benefit">Tautkan WhatsApp sekali, lalu seluruh tim bisa membalas dari nomor yang sama.</p>
                     </article>
                 </li>
                 <li>
-                    <article class="video-card" data-feature="satu-inbox">
+                    <article class="video-card" data-video-id="V08">
                         <div class="video-frame" data-video-src="" data-video-poster="assets/video-poster-placeholder.svg">
                             <img src="assets/video-poster-placeholder.svg" alt="" width="360" height="640" loading="lazy" decoding="async">
                             <span class="video-soon">Segera</span>
                         </div>
-                        <h3 class="video-title">Satu inbox untuk WhatsApp dan Instagram</h3>
-                        <p class="video-benefit">Chat WhatsApp dan Instagram DM masuk ke satu tempat, dipakai bersama satu tim.</p>
-                    </article>
-                </li>
-                <li>
-                    <article class="video-card" data-feature="broadcast">
-                        <div class="video-frame" data-video-src="" data-video-poster="assets/video-poster-placeholder.svg">
-                            <img src="assets/video-poster-placeholder.svg" alt="" width="360" height="640" loading="lazy" decoding="async">
-                            <span class="video-soon">Segera</span>
-                        </div>
-                        <h3 class="video-title">Broadcast dengan batching</h3>
+                        <h3 class="video-title">Broadcast tanpa dijaga</h3>
                         <p class="video-benefit">Pilih segmen, jadwalkan, dan biarkan pengiriman dibagi per batch.</p>
                     </article>
                 </li>
@@ -309,13 +308,12 @@
 
             <div class="video-cta">
                 <p>Mau lihat langsung untuk bisnismu? Demo langsung tersedia kalau kamu minta.</p>
-                <a href="#trial" class="btn btn-primary" data-wa-code="WEB-VIDEO">Tanya lewat WhatsApp</a>
+                <a href="#trial" class="btn btn-primary" data-wa-code="WEB-VIDEO" data-wa-label="Tanya lewat WhatsApp">Minta trial</a>
             </div>
         </div>
     </section>
 
-    <!-- Trial request section: gated form with a client-side fit check. Nothing is sent anywhere: data-endpoint is a placeholder (awaiting owner).
-         Fit rules (ASSUMED from Disqualifiers.md / ICP.md) live in script.js. -->
+    <!-- Trial request form with a client-side fit check (rules in script.js). data-endpoint is a TODO placeholder; the form sends nothing yet. -->
     <section class="trial section" id="trial" aria-labelledby="trial-title">
         <div class="container">
             <div class="section-header">
@@ -406,6 +404,8 @@
                 </div>
 
                 <input type="hidden" name="source_code" id="f-source-code" value="WEB-TRIAL">
+                <input type="hidden" name="utm_source" id="f-utm-source" value="">
+                <input type="hidden" name="utm_campaign" id="f-utm-campaign" value="">
 
                 <p class="trial-consent">Kami memakai datamu untuk menghubungi kamu soal trial. Detailnya ada di <a href="/privacy-policy.html">Privacy Policy</a>.</p>
 
@@ -416,9 +416,9 @@
             <div class="trial-result trial-result--soft" id="trialSoft" tabindex="-1" hidden>
                 <h3>Terima kasih sudah cerita.</h3>
                 <p>Dari jawabanmu, Prospek mungkin belum jadi yang paling pas untuk saat ini. Prospek dibuat untuk tim yang membalas chat pelanggan bersama, dengan chat masuk yang cukup rutin. Kalau timmu atau chat-nya bertambah nanti, kamu bisa kembali kapan saja.</p>
-                <p>Sambil menunggu, kamu bisa lihat <a href="#video">video fitur</a>, atau tanya lewat WhatsApp kalau ada yang ingin dipastikan.</p>
+                <p>Sambil menunggu, kamu bisa lihat <a href="#video">video fitur</a>.<span data-wa-only hidden> Atau tanya lewat WhatsApp kalau ada yang ingin dipastikan.</span></p>
                 <div class="trial-result-actions">
-                    <a href="#trial" class="btn btn-primary" data-wa-code="WEB-TRIAL-TANYA">Tanya lewat WhatsApp</a>
+                    <a href="#trial" class="btn btn-primary" data-wa-code="WEB-TRIAL-POOR" data-wa-label="Tanya lewat WhatsApp" data-wa-only hidden>Tanya lewat WhatsApp</a>
                     <button type="button" class="btn btn-secondary" data-trial-edit>Ubah jawaban</button>
                 </div>
             </div>
@@ -426,9 +426,8 @@
             <div class="trial-result trial-result--good" id="trialGood" tabindex="-1" hidden>
                 <h3>Terima kasih. Jawabanmu cocok.</h3>
                 <p>Dari jawabanmu, Prospek cocok dengan cara timmu membalas chat pelanggan.</p>
-                <p class="trial-draft-note" id="trialDraftNote">Catatan draf (awaiting owner): formulir ini belum terhubung ke mana pun, jadi datamu belum dikirim.</p>
-                <div class="trial-result-actions">
-                    <a href="#trial" class="btn btn-secondary" data-wa-code="WEB-TRIAL-FIT">Tanya lewat WhatsApp</a>
+                <div class="trial-result-actions" data-wa-only hidden>
+                    <a href="#trial" class="btn btn-secondary" data-wa-code="WEB-TRIAL-GOOD" data-wa-label="Tanya lewat WhatsApp">Tanya lewat WhatsApp</a>
                 </div>
             </div>
         </div>
@@ -476,7 +475,7 @@
                     </div>
                     
                     <div class="pricing-footer">
-                        <a href="#trial" class="btn btn-primary btn-full" data-wa-code="WEB-PRICING-STARTER">Hubungi Kami</a>
+                        <a href="#trial" class="btn btn-primary btn-full" data-wa-code="WEB-PRICING-STARTER" data-wa-label="Hubungi Kami">Minta trial</a>
                     </div>
                 </div>
 
@@ -525,7 +524,7 @@
                     </div>
                     
                     <div class="pricing-footer">
-                        <a href="#trial" class="btn btn-secondary btn-full" data-wa-code="WEB-PRICING-ADV">Hubungi Kami</a>
+                        <a href="#trial" class="btn btn-secondary btn-full" data-wa-code="WEB-PRICING-ADV" data-wa-label="Hubungi Kami">Minta trial</a>
                     </div>
                 </div>
             </div>
@@ -577,7 +576,7 @@
 
             <div class="faq-cta">
                 <p>Masih ada yang ingin ditanyakan?</p>
-                <a href="#trial" class="btn btn-primary" data-wa-code="WEB-FAQ">Tanya lewat WhatsApp</a>
+                <a href="#trial" class="btn btn-primary" data-wa-code="WEB-FAQ" data-wa-label="Tanya lewat WhatsApp">Minta trial</a>
             </div>
         </div>
     </section>

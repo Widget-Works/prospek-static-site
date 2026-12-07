@@ -244,8 +244,8 @@ h3 { font-size: 32px; line-height: 1.4; margin-bottom: 1.5rem; }
 .faq-question h3 { font-size: 20px; font-weight: 600; }
 .faq-toggle { font-size: 24px; font-weight: 300; transition: transform .3s ease; }
 .faq-item.active .faq-toggle { transform: rotate(45deg); }
-.faq-answer { max-height: 0; overflow: hidden; transition: max-height .3s ease; }
-.faq-item.active .faq-answer { max-height: 400px; } /* was 200px: longer answers (broadcast note, trial) were clipped */
+.faq-answer { max-height: 0; overflow: hidden; visibility: hidden; transition: max-height .3s ease, visibility 0s linear .3s; } /* visibility: closed answers are not tabbable or read out */
+.faq-item.active .faq-answer { max-height: 400px; visibility: visible; transition: max-height .3s ease, visibility 0s; } /* was 200px: longer answers (broadcast note, trial) were clipped */
 .faq-answer p { padding-bottom: 24px; color: #747677; }
 
 .footer { background: #333333; color: #FFFFFF; padding: 60px 0 24px; }
@@ -589,9 +589,7 @@ h3 { font-size: 32px; line-height: 1.4; margin-bottom: 1.5rem; }
     color: var(--primary-color);
 }
 
-/* ===== LANDING REFRESH (self-serve funnel) =====
-   Reads the brand tokens in assets/tokens.css (copy of src/design/brand/tokens.css). Typography stays on the site's existing fonts
-   (Montserrat / Plus Jakarta Sans); switching to Inter per DESIGN.md is an open question for the owner. */
+/* ===== Feature videos, trial form, WhatsApp buttons (colours, radii, shadows and focus ring come from assets/tokens.css) ===== */
 
 [hidden] { display: none !important; }
 
@@ -599,7 +597,7 @@ h3 { font-size: 32px; line-height: 1.4; margin-bottom: 1.5rem; }
 .hero-buttons { display: flex; flex-wrap: wrap; gap: 12px; }
 @media (max-width: 768px) { .hero-buttons { justify-content: center; } }
 
-/* Secondary button (DESIGN.md: white, Slate line, Slate 12 text). Pricing cards override this with their own, more specific rules. */
+/* Secondary button: white, slate line. Pricing cards override this with their own, more specific rules. */
 .btn-secondary { background-color: var(--color-surface); color: var(--color-text); border: 1px solid var(--slate-7); }
 .btn-secondary:hover { background-color: var(--slate-3); }
 
@@ -665,7 +663,6 @@ h3 { font-size: 32px; line-height: 1.4; margin-bottom: 1.5rem; }
 .trial-result--good { background: var(--color-success-bg); border-color: var(--color-success-line); color: var(--color-success-fg); }
 .trial-result--good h3 { color: var(--color-success-fg); }
 .trial-result--good a:not(.btn) { color: var(--color-success-fg); }
-.trial-draft-note { padding: 12px 16px; border-radius: var(--radius-lg); background: var(--color-warn-bg); border: 1px solid var(--color-warn-line); color: var(--color-warn-fg); font-size: 14px !important; line-height: 22px !important; }
 .trial-result-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
 
 @media (max-width: 768px) {
@@ -677,4 +674,4 @@ h3 { font-size: 32px; line-height: 1.4; margin-bottom: 1.5rem; }
     .btn, .trial-form .form-input { transition: none; }
     .btn-primary:hover { transform: none; }
 }
-/* ===== END LANDING REFRESH ===== */
+/* ===== END ===== */

@@ -1,24 +1,23 @@
-// ===== LANDING REFRESH: WhatsApp door, feature videos, trial request form =====
-// Plain browser JS, no libraries, nothing is sent anywhere. Pure helpers are kept at top level so they can be checked without a browser.
+// ===== WhatsApp door, feature videos, trial request form =====
 
 // TODO (awaiting owner): the real sales WhatsApp number, digits only with country code (e.g. "628123456789").
-// While this is still the placeholder, every [data-wa-code] button keeps its fallback link to the trial form (#trial).
+// While this is still the placeholder, every [data-wa-code] button links to the trial form (#trial) and reads "Minta trial".
 const PROSPEK_WA_NUMBER = "62XXXXXXXXXX";
 
-// Fit rules for the trial form. ASSUMED (awaiting owner): derived from Disqualifiers.md ("2 or more disqualifiers = skip";
-// fewer than ~5 inquiries/week is about 20 chats/month) and ICP.md; the form answers are mapped onto three of its five disqualifiers.
+// Trial form fit check (provisional thresholds): poor fit = 2 or more of the flags in evaluateFit().
 const FIT_RULES = { minFlagsForPoorFit: 2 };
 
 function isWaNumberConfigured(number) {
     return /^62\d{8,13}$/.test(number);
 }
 
-// utm values go into a visible chat message, so keep them short and plain.
+// utm values go into a visible chat message, so keep them lowercase, plain and short.
 function cleanUtm(value) {
-    return String(value || '').toLowerCase().trim().replace(/[^a-z0-9_-]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 24);
+    return String(value || '').toLowerCase().trim().replace(/[^a-z0-9_-]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40);
 }
 
-// "WEB-HERO", or "WEB-HERO s=ig c=promo-januari" when the page URL carries utm_source / utm_campaign.
+// "WEB-HERO", or "WEB-HERO s=instagram c=2612-assign-seller" when the page URL carries utm_source / utm_campaign.
+// buildWaUrl() wraps it as "[CODE s=... c=...]" in the prefilled message.
 function buildSourceCode(base, search) {
     const params = new URLSearchParams(search || '');
     const source = cleanUtm(params.get('utm_source'));
@@ -43,7 +42,8 @@ function isValidInstagram(value) {
     return value === '' || /^@?[A-Za-z0-9._]{1,30}$/.test(value);
 }
 
-// Returns { fit: 'good' | 'poor', flags: [...] }. Segment "lainnya" is neutral (we cannot tell from the form alone).
+// Returns { fit: 'good' | 'poor', flags: [...] }. Segment "lainnya" is neutral.
+// Form segment values map to inbox labels: jualan_online = seller-online, bisnis_jasa = jasa, lainnya = segment-unknown.
 function evaluateFit(answers) {
     const flags = [];
     if (answers.wa_numbers === '0') flags.push('no_chat_motion');   // disqualifier 1
@@ -52,7 +52,7 @@ function evaluateFit(answers) {
     return { fit: flags.length >= FIT_RULES.minFlagsForPoorFit ? 'poor' : 'good', flags: flags };
 }
 
-// Required-field messages name the fix (DESIGN.md, Inputs).
+// Required-field messages name the fix.
 function validateTrialAnswers(a) {
     const errors = {};
     if (!a.business_name || a.business_name.length < 2) errors['f-name'] = 'Isi nama bisnismu dulu ya.';
@@ -75,9 +75,14 @@ document.addEventListener('DOMContentLoaded', function() {
             btn.href = buildWaUrl(PROSPEK_WA_NUMBER, btn.getAttribute('data-wa-code'), window.location.search);
             btn.target = '_blank';
             btn.rel = 'noopener noreferrer';
+            // Switch from the "Minta trial" fallback label to the WhatsApp wording.
+            const label = btn.getAttribute('data-wa-label');
+            if (label) btn.textContent = label;
         });
+        // Elements that only make sense when WhatsApp is available stay hidden until then.
+        document.querySelectorAll('[data-wa-only]').forEach(el => { el.hidden = false; });
     } else if (waButtons.length > 0) {
-        console.warn('PROSPEK_WA_NUMBER is still the placeholder (awaiting owner). WhatsApp buttons fall back to the trial form.');
+        console.warn('PROSPEK_WA_NUMBER is still the placeholder; WhatsApp buttons fall back to the trial form.');
     }
 
     // Feature videos: only cards whose data-video-src is filled get a player. No autoplay, nothing preloaded.
@@ -276,8 +281,12 @@ document.addEventListener('DOMContentLoaded', function() {
     if (trialForm) {
         const soft = document.getElementById('trialSoft');
         const good = document.getElementById('trialGood');
-        const sourceCode = document.getElementById('f-source-code');
-        if (sourceCode) sourceCode.value = buildSourceCode('WEB-TRIAL', window.location.search);
+        // Hidden fields: the form's own code plus the campaign from the page URL (cleaned like the WhatsApp codes).
+        const pageParams = new URLSearchParams(window.location.search);
+        const utmSourceField = document.getElementById('f-utm-source');
+        const utmCampaignField = document.getElementById('f-utm-campaign');
+        if (utmSourceField) utmSourceField.value = cleanUtm(pageParams.get('utm_source'));
+        if (utmCampaignField) utmCampaignField.value = cleanUtm(pageParams.get('utm_campaign'));
 
         const val = name => {
             const el = trialForm.elements[name];
@@ -313,7 +322,9 @@ document.addEventListener('DOMContentLoaded', function() {
                 instagram: val('instagram'),
                 whatsapp: val('whatsapp'),
                 how_found: val('how_found'),
-                source_code: val('source_code')
+                source_code: val('source_code'),
+                utm_source: val('utm_source'),
+                utm_campaign: val('utm_campaign')
             };
             ['f-name', 'f-segment', 'f-team', 'f-numbers', 'f-volume', 'f-ig', 'f-wa', 'f-source'].forEach(clearError);
             const errors = validateTrialAnswers(answers);
