@@ -1,5 +1,101 @@
+// ===== LANDING REFRESH: WhatsApp door, feature videos, trial request form =====
+// Plain browser JS, no libraries, nothing is sent anywhere. Pure helpers are kept at top level so they can be checked without a browser.
+
+// TODO (awaiting owner): the real sales WhatsApp number, digits only with country code (e.g. "628123456789").
+// While this is still the placeholder, every [data-wa-code] button keeps its fallback link to the trial form (#trial).
+const PROSPEK_WA_NUMBER = "62XXXXXXXXXX";
+
+// Fit rules for the trial form. ASSUMED (awaiting owner): derived from Disqualifiers.md ("2 or more disqualifiers = skip";
+// fewer than ~5 inquiries/week is about 20 chats/month) and ICP.md; the form answers are mapped onto three of its five disqualifiers.
+const FIT_RULES = { minFlagsForPoorFit: 2 };
+
+function isWaNumberConfigured(number) {
+    return /^62\d{8,13}$/.test(number);
+}
+
+// utm values go into a visible chat message, so keep them short and plain.
+function cleanUtm(value) {
+    return String(value || '').toLowerCase().trim().replace(/[^a-z0-9_-]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 24);
+}
+
+// "WEB-HERO", or "WEB-HERO s=ig c=promo-januari" when the page URL carries utm_source / utm_campaign.
+function buildSourceCode(base, search) {
+    const params = new URLSearchParams(search || '');
+    const source = cleanUtm(params.get('utm_source'));
+    const campaign = cleanUtm(params.get('utm_campaign'));
+    return base + (source ? ' s=' + source : '') + (campaign ? ' c=' + campaign : '');
+}
+
+function buildWaUrl(number, base, search) {
+    const text = 'Halo Prospek, saya mau tanya [' + buildSourceCode(base, search) + ']';
+    return 'https://wa.me/' + number + '?text=' + encodeURIComponent(text);
+}
+
+// Indonesian mobile numbers only (WhatsApp): 08xx, 8xx, 628xx or +628xx become 628xx.
+function normalizeWaNumber(raw) {
+    let digits = String(raw || '').replace(/[^\d]/g, '');
+    if (digits.startsWith('0')) digits = '62' + digits.slice(1);
+    else if (digits.startsWith('8')) digits = '62' + digits;
+    return /^628\d{7,12}$/.test(digits) ? digits : '';
+}
+
+function isValidInstagram(value) {
+    return value === '' || /^@?[A-Za-z0-9._]{1,30}$/.test(value);
+}
+
+// Returns { fit: 'good' | 'poor', flags: [...] }. Segment "lainnya" is neutral (we cannot tell from the form alone).
+function evaluateFit(answers) {
+    const flags = [];
+    if (answers.wa_numbers === '0') flags.push('no_chat_motion');   // disqualifier 1
+    if (answers.monthly_chats === '<20') flags.push('low_volume');  // disqualifier 2
+    if (answers.team_size === 'solo') flags.push('no_team');        // disqualifier 3
+    return { fit: flags.length >= FIT_RULES.minFlagsForPoorFit ? 'poor' : 'good', flags: flags };
+}
+
+// Required-field messages name the fix (DESIGN.md, Inputs).
+function validateTrialAnswers(a) {
+    const errors = {};
+    if (!a.business_name || a.business_name.length < 2) errors['f-name'] = 'Isi nama bisnismu dulu ya.';
+    if (!a.segment) errors['f-segment'] = 'Pilih salah satu jenis bisnis.';
+    if (!a.team_size) errors['f-team'] = 'Pilih salah satu jawaban.';
+    if (!a.wa_numbers) errors['f-numbers'] = 'Pilih salah satu jawaban.';
+    if (!a.monthly_chats) errors['f-volume'] = 'Pilih salah satu jawaban.';
+    if (!isValidInstagram(a.instagram)) errors['f-ig'] = 'Tulis akun Instagram seperti @namaakun, atau kosongkan saja.';
+    if (!normalizeWaNumber(a.whatsapp)) errors['f-wa'] = 'Tulis nomor WhatsApp yang valid, misalnya 0812xxxxxxxx.';
+    if (!a.how_found) errors['f-source'] = 'Pilih salah satu jawaban.';
+    return errors;
+}
+
 // DOM Content Loaded
 document.addEventListener('DOMContentLoaded', function() {
+    // WhatsApp door: set wa.me links BEFORE the smooth-scroll code below, which only binds to href="#..." links.
+    const waButtons = document.querySelectorAll('[data-wa-code]');
+    if (isWaNumberConfigured(PROSPEK_WA_NUMBER)) {
+        waButtons.forEach(btn => {
+            btn.href = buildWaUrl(PROSPEK_WA_NUMBER, btn.getAttribute('data-wa-code'), window.location.search);
+            btn.target = '_blank';
+            btn.rel = 'noopener noreferrer';
+        });
+    } else if (waButtons.length > 0) {
+        console.warn('PROSPEK_WA_NUMBER is still the placeholder (awaiting owner). WhatsApp buttons fall back to the trial form.');
+    }
+
+    // Feature videos: only cards whose data-video-src is filled get a player. No autoplay, nothing preloaded.
+    document.querySelectorAll('.video-frame[data-video-src]').forEach(frame => {
+        const src = frame.getAttribute('data-video-src');
+        if (!src) return; // "Segera" placeholder stays
+        const video = document.createElement('video');
+        video.controls = true;
+        video.preload = 'none';
+        video.playsInline = true;
+        video.poster = frame.getAttribute('data-video-poster') || '';
+        video.src = src;
+        const card = frame.closest('.video-card');
+        const title = card ? card.querySelector('.video-title') : null;
+        if (title) video.setAttribute('aria-label', title.textContent);
+        frame.replaceChildren(video);
+    });
+
     // Mobile Navigation Toggle
     const navToggle = document.getElementById('nav-toggle');
     const navMenu = document.getElementById('nav-menu');
@@ -174,6 +270,81 @@ document.addEventListener('DOMContentLoaded', function() {
     if (currentYearSpan) {
         currentYearSpan.textContent = new Date().getFullYear();
     }
+
+    // ===== TRIAL REQUEST FORM (gated, client-side fit check) =====
+    const trialForm = document.getElementById('trialForm');
+    if (trialForm) {
+        const soft = document.getElementById('trialSoft');
+        const good = document.getElementById('trialGood');
+        const sourceCode = document.getElementById('f-source-code');
+        if (sourceCode) sourceCode.value = buildSourceCode('WEB-TRIAL', window.location.search);
+
+        const val = name => {
+            const el = trialForm.elements[name];
+            if (!el) return '';
+            if (el instanceof RadioNodeList) return el.value || '';
+            return (el.value || '').trim();
+        };
+        const clearError = id => {
+            const msg = document.getElementById('err-' + id);
+            if (msg) msg.textContent = '';
+            const input = document.getElementById(id);
+            if (input && input.tagName !== 'FIELDSET') input.removeAttribute('aria-invalid');
+        };
+        const showError = (id, text) => {
+            const msg = document.getElementById('err-' + id);
+            if (msg) msg.textContent = text;
+            const input = document.getElementById(id);
+            if (input && input.tagName !== 'FIELDSET') input.setAttribute('aria-invalid', 'true');
+        };
+
+        // Clear a field's error as soon as the person changes it.
+        trialForm.addEventListener('input', e => { if (e.target.id) clearError(e.target.id); if (e.target.name === 'segment') clearError('f-segment'); });
+        trialForm.addEventListener('change', e => { if (e.target.id) clearError(e.target.id); if (e.target.name === 'segment') clearError('f-segment'); });
+
+        trialForm.addEventListener('submit', event => {
+            event.preventDefault();
+            const answers = {
+                business_name: val('business_name'),
+                segment: val('segment'),
+                team_size: val('team_size'),
+                wa_numbers: val('wa_numbers'),
+                monthly_chats: val('monthly_chats'),
+                instagram: val('instagram'),
+                whatsapp: val('whatsapp'),
+                how_found: val('how_found'),
+                source_code: val('source_code')
+            };
+            ['f-name', 'f-segment', 'f-team', 'f-numbers', 'f-volume', 'f-ig', 'f-wa', 'f-source'].forEach(clearError);
+            const errors = validateTrialAnswers(answers);
+            const errorIds = Object.keys(errors);
+            if (errorIds.length > 0) {
+                errorIds.forEach(id => showError(id, errors[id]));
+                const first = document.getElementById(errorIds[0]);
+                const focusTarget = first && first.tagName === 'FIELDSET' ? first.querySelector('input') : first;
+                if (focusTarget) focusTarget.focus();
+                return;
+            }
+
+            // TODO (awaiting owner): when form.dataset.endpoint is a real URL, send `answers` there (and decide what "sent" looks like).
+            // Until then nothing leaves the page: the answers only drive the fit check below.
+            const result = evaluateFit(answers);
+            trialForm.hidden = true;
+            const panel = result.fit === 'poor' ? soft : good;
+            if (panel) { panel.hidden = false; panel.focus(); }
+        });
+
+        const editButton = document.querySelector('[data-trial-edit]');
+        if (editButton) {
+            editButton.addEventListener('click', () => {
+                if (soft) soft.hidden = true;
+                trialForm.hidden = false;
+                const firstField = document.getElementById('f-name');
+                if (firstField) firstField.focus();
+            });
+        }
+    }
+    // ===== END TRIAL REQUEST FORM =====
 
     // ===== REGISTRATION FORM VALIDATION =====
     const registrationForm = document.getElementById('registrationForm');

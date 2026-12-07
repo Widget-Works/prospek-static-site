@@ -1,0 +1,182 @@
+/*
+  Prospek design tokens. Single source of truth for colour, texture, type, shape and motion.
+  Built 2026-10-06 from brand/prospek-brand-guideline.html (a marked copy of this file is inlined there).
+  Light theme only. Status: every value here is established by the owner (2026-10-06); teal comes from the
+  product. The dark theme is deferred (see the decision log in the guideline).
+  Rule: change a value here first, then in the page copy. Components read tokens, never raw hex.
+*/
+
+/* ---------- 1. Colour ---------- */
+:root {
+  /* Brand ramp. Anchor 500 is #5865F2 (owner, 2026-10-06). Steps 50-300 tints, 600-900 shades. Ramp established by the owner, 2026-10-06. */
+  --brand-50:  #F3F4FE; /* chip and highlight background */
+  --brand-100: #E8E9FD; /* selected row, assignee chip background */
+  --brand-200: #D0D4FB; /* focus ring, tint outline */
+  --brand-300: #B4BAF9; /* active outline */
+  --brand-400: #8790F6; /* decorative only */
+  --brand-500: #5865F2; /* primary action, logo icon start */
+  --brand-600: #4954CB; /* hover and pressed; small text on grey (Slate 1-2) */
+  --brand-700: #3B44A4; /* text on brand tints (50-100) */
+  --brand-800: #2C337E; /* dark accent text */
+  --brand-900: #1F245B; /* dark surface (video end card, footer) */
+
+  /* Slate neutrals. Radix Slate, identical to the product (_next-colors.scss slate scale). */
+  --slate-1:  #FCFCFD; /* page background */
+  --slate-2:  #F9F9FB; /* app background */
+  --slate-3:  #F0F0F3; /* component background */
+  --slate-4:  #E8E8EC; /* hover component, hairline */
+  --slate-5:  #E0E1E6; /* subtle border */
+  --slate-6:  #D9D9E0; /* border */
+  --slate-7:  #CDCED6; /* strong border, input border */
+  --slate-8:  #B9BBC6; /* input hover border */
+  --slate-9:  #8B8D98; /* placeholder, icons (non-text only) */
+  --slate-10: #80838D; /* secondary icons, timestamps (large/UI only) */
+  --slate-11: #60646C; /* secondary text */
+  --slate-12: #1C2024; /* primary text */
+  --white:    #FFFFFF;
+
+  /* Teal = done, open, connected, assigned. Exact steps 1-12 from the product:
+     whisper/app/javascript/dashboard/assets/scss/_next-colors.scss, light block lines 71-82 (--teal-N as rgb triplets). */
+  --teal-1:  #FAFEFD; /* 250 254 253 */
+  --teal-2:  #F3FBF9; /* 243 251 249 */
+  --teal-3:  #E0F8F3; /* 224 248 243  badge background */
+  --teal-4:  #CCF3EA; /* 204 243 234 */
+  --teal-5:  #B8EAE0; /* 184 234 224 */
+  --teal-6:  #A1DED2; /* 161 222 210  badge outline */
+  --teal-7:  #83CDC1; /* 131 205 193 */
+  --teal-8:  #53B9AB; /* 83 185 171 */
+  --teal-9:  #12A594; /* 18 165 148   solid fill, large icons */
+  --teal-10: #0D9B8A; /* 13 155 138   solid hover */
+  --teal-11: #008573; /* 0 133 115    icon or text on white only (4.56:1); NOT on grey or on Teal 3 */
+  --teal-12: #0D3D38; /* 13 61 56     text on Teal 3 badges (10.85:1) */
+
+  /* Amber = waiting, snoozed, reminders, follow-up, internal notes. Radix Amber (same as board). */
+  --amber-3:  #FFF7C2; /* badge, note, reminder background */
+  --amber-6:  #F3D673; /* outline */
+  --amber-9:  #FFC53D; /* solid (icons only) */
+  --amber-11: #AB6400; /* icon (4.25:1, never small text) */
+  --amber-12: #4F3422; /* text on Amber 3 (10.47:1) */
+
+  /* Ruby = error, unanswered, destructive. Radix Ruby (same as board). */
+  --ruby-3:  #FEEAED;
+  --ruby-6:  #F8BFC8;
+  --ruby-9:  #E54666;
+  --ruby-11: #CA244D; /* text on Ruby 3 (4.70:1) */
+  --ruby-12: #64172B;
+
+  /* Roles. Components use these, not the steps above. */
+  --color-bg-page:     var(--slate-1);
+  --color-bg-app:      var(--slate-2);
+  --color-surface:     var(--white);
+  --color-text:        var(--slate-12);
+  --color-text-muted:  var(--slate-11);
+  --color-border:      var(--slate-5);
+  --color-border-strong: var(--slate-7);
+  --color-action:      var(--brand-500);
+  --color-action-hover: var(--brand-600);
+  --color-action-text: var(--white);
+  --color-link:        var(--brand-500);   /* on white. On Slate 1-2 use --brand-600 */
+  --color-link-on-grey: var(--brand-600);
+  --color-focus-ring:  var(--brand-200);
+  --color-success-bg: var(--teal-3);  --color-success-fg: var(--teal-12); --color-success-line: var(--teal-6); --color-success-icon: var(--teal-11);
+  --color-warn-bg:    var(--amber-3); --color-warn-fg:    var(--amber-12); --color-warn-line:    var(--amber-6); --color-warn-icon: var(--amber-11);
+  --color-danger-bg:  var(--ruby-3);  --color-danger-fg:  var(--ruby-11);  --color-danger-line:  var(--ruby-6);
+  --color-on-dark:    var(--white);   /* wordmark and text on --brand-900 / --slate-12 */
+}
+
+/* ---------- 2. Backgrounds and texture ----------
+   Four reusable, CSS-only options. No raster files. Option (c) and (d) use inline vector SVG data-URIs
+   (shapes and an SVG noise filter), still no external asset. The default is (a), established by the owner on 2026-10-06; (b) to (d) stay available as alternatives (see decision log).
+   Declared on :root AND .pat-scope so a frame can override --pat-scale (video = 1.5) and re-resolve every value.
+   Use: background-color: var(--bg-base); background-image: var(--bg-X); background-size: var(--bg-X-size); */
+:root, .pat-scope {
+  --pat-scale: 1;                         /* 1 for web/deck, 1.5 for the 1080x1920 video canvas */
+  --bg-base: var(--slate-1);              /* flat colour under every pattern */
+  --pat-ink: 88 101 242;                  /* brand-500 as rgb triplet, so alpha can vary */
+
+  /* (a) Fine dot grid: one dot per 22px, brand-tinted. DEFAULT (owner, 2026-10-06). Darkest dot pixel keeps Slate 11 text >= 4.5:1. */
+  --bg-dots: radial-gradient(circle at 50% 50%, rgb(var(--pat-ink) / .17) calc(1px * var(--pat-scale)), transparent calc(1.7px * var(--pat-scale)));
+  --bg-dots-size: calc(22px * var(--pat-scale)) calc(22px * var(--pat-scale));
+
+  /* (b) Ledger rule: a nod to the Excel "before". Horizontal rule every 32px, a column rule every 128px. */
+  --bg-ledger:
+    linear-gradient(to right, rgb(var(--pat-ink) / .07) calc(1px * var(--pat-scale)), transparent calc(1px * var(--pat-scale))),
+    linear-gradient(to bottom, rgb(var(--pat-ink) / .09) calc(1px * var(--pat-scale)), transparent calc(1px * var(--pat-scale)));
+  --bg-ledger-size: calc(128px * var(--pat-scale)) 100%, 100% calc(32px * var(--pat-scale));
+
+  /* (c) Bubbles: outlines of the logo's speech-bubble (rounded square, tail at lower middle), staggered, 120px tile. */
+  --bg-bubbles: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120' fill='none' stroke='%235865F2' stroke-opacity='.19' stroke-width='1.25' stroke-linejoin='round'%3E%3Cpath d='M18 12h24a6 6 0 016 6v16a6 6 0 01-6 6H34l-4 5-4-5h-8a6 6 0 01-6-6V18a6 6 0 016-6z'/%3E%3Cpath d='M78 66h24a6 6 0 016 6v16a6 6 0 01-6 6H94l-4 5-4-5h-8a6 6 0 01-6-6V72a6 6 0 016-6z'/%3E%3C/svg%3E");
+  --bg-bubbles-size: calc(120px * var(--pat-scale)) calc(120px * var(--pat-scale));
+
+  /* (d) Grain + wash: procedural SVG noise (very low alpha) over a soft brand-tint gradient wash. */
+  --bg-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .11 0 0 0 0 .13 0 0 0 0 .14 0 0 0 .16 -.05'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --bg-wash:
+    radial-gradient(60% 70% at 92% 6%, var(--brand-100), transparent 70%),
+    radial-gradient(50% 60% at 4% 100%, var(--brand-50), transparent 75%);
+  --bg-grain-wash: var(--bg-grain), var(--bg-wash);
+  --bg-grain-wash-size: calc(200px * var(--pat-scale)) calc(200px * var(--pat-scale)), auto, auto;
+
+  /* The default texture used in the applied examples = option (a). */
+  --bg-default: var(--bg-dots);
+  --bg-default-size: var(--bg-dots-size);
+}
+.pat-scope--video { --pat-scale: 1.5; } /* must stay after the rule above */
+
+/* ---------- 3. Type ---------- */
+:root {
+  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; /* text and UI */
+  --font-display-opsz: "opsz" 32;      /* headlines: Inter at its display optical size. Set with font-optical-sizing:none */
+  --font-features: "cv11", "ss03";     /* single-storey a, round dots: friendlier Inter */
+  --weight-regular: 400; --weight-medium: 500; --weight-semibold: 600; --weight-bold: 700;
+
+  /* Web scale: size / line-height / weight / tracking. Headlines use the display optical size. */
+  --text-display-size: 64px; --text-display-lh: 68px; --text-display-weight: 700; --text-display-track: -0.035em;
+  --text-h1-size: 44px;      --text-h1-lh: 50px;      --text-h1-weight: 700;      --text-h1-track: -0.03em;
+  --text-h2-size: 32px;      --text-h2-lh: 40px;      --text-h2-weight: 600;      --text-h2-track: -0.025em;
+  --text-h3-size: 22px;      --text-h3-lh: 30px;      --text-h3-weight: 600;      --text-h3-track: -0.015em;
+  --text-body-size: 16px;    --text-body-lh: 26px;    --text-body-weight: 400;    --text-body-track: 0;
+  --text-small-size: 14px;   --text-small-lh: 22px;   --text-small-weight: 400;   --text-small-track: 0;
+  --text-label-size: 12px;   --text-label-lh: 16px;   --text-label-weight: 500;   --text-label-track: 0.06em; /* uppercase */
+  /* Phone (<= 640px): display 38/42, h1 32/38, h2 26/32; the rest unchanged. */
+  --text-display-size-sm: 38px; --text-display-lh-sm: 42px;
+  --text-h1-size-sm: 32px;      --text-h1-lh-sm: 38px;
+  --text-h2-size-sm: 26px;      --text-h2-lh-sm: 32px;
+  --measure-body: 68ch;          /* max body line length */
+
+  /* Video scale on the 1080x1920 canvas (owner, 2026-10-06). Minimum text 32px (about 11px on a 390px phone). */
+  --video-w: 1080px; --video-h: 1920px;
+  --video-safe-top: 230px; --video-safe-bottom: 180px; --video-safe-side: 72px;
+  --video-headline-size: 96px;  --video-headline-lh: 112px; --video-headline-weight: 700; --video-headline-track: -0.03em;
+  --video-caption-l-size: 80px; --video-caption-l-lh: 96px; --video-caption-l-weight: 700; --video-caption-l-track: -0.03em;
+  --video-caption-m-size: 60px; --video-caption-m-lh: 76px; --video-caption-m-weight: 600; --video-caption-m-track: -0.02em;
+  --video-caption-s-size: 48px; --video-caption-s-lh: 60px; --video-caption-s-weight: 500; --video-caption-s-track: -0.01em;
+  --video-ui-name-size: 56px;   --video-ui-meta-size: 44px;  --video-ui-chip-size: 32px; --video-ui-min-size: 32px;
+  --video-label-size: 34px;     /* uppercase label, +0.06em */
+}
+
+/* ---------- 4. Shape, space, depth, motion ---------- */
+:root {
+  /* Radius (board values, owner 2026-10-06). */
+  --radius-sm: 6px;   /* small buttons, tag chips */
+  --radius-md: 8px;   /* buttons, inputs */
+  --radius-lg: 12px;  /* panels inside cards, bubbles */
+  --radius-xl: 16px;  /* cards, frames */
+  --radius-pill: 999px; /* status chips, eyebrow */
+
+  /* Spacing, 4px base. */
+  --space-1: 4px;  --space-2: 8px;  --space-3: 12px; --space-4: 16px; --space-5: 20px; --space-6: 24px;
+  --space-8: 32px; --space-10: 40px; --space-12: 48px; --space-16: 64px; --space-20: 80px; --space-24: 96px;
+  --gutter: 16px;          /* page side padding on phone; 24px from 640px, 32px from 1100px */
+
+  /* Shadow: thin and soft, always with a Slate 5 line. Never a hard offset, never a coloured halo. */
+  --shadow-card: 0 1px 2px rgba(28, 32, 36, .04);
+  --shadow-pop:  0 12px 32px -12px rgba(28, 32, 36, .18), 0 2px 6px rgba(28, 32, 36, .05); /* app mock-ups */
+  --shadow-btn:  0 1px 2px rgba(59, 68, 164, .25);   /* primary button */
+  --ring-focus:  0 0 0 1px var(--brand-500), 0 0 0 4px var(--brand-200); /* keyboard and input focus */
+
+  /* Motion (owner, 2026-10-06). 150-300 ms, ease-out, no bounce; honour prefers-reduced-motion. */
+  --ease-out: cubic-bezier(.2, .7, .2, 1);
+  --dur-fast: 150ms;  /* hover, press */
+  --dur-base: 200ms;  /* disclosure, tab */
+  --dur-slow: 300ms;  /* entrance of one hero element */
+}

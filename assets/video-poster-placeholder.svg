@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="640" viewBox="0 0 360 640" fill="none">
+  <!-- Placeholder poster for feature videos (9:16, DESIGN.md video frame). Colours from assets/tokens.css:
+       brand-50 #F3F4FE ground, brand-500 #5865F2 dots at the default token alpha, brand-400 #8790F6 outline (decorative only).
+       Motif: the speech-bubble silhouette from tokens.css section 2 (the only recurring motif). No text; the card carries the title and "Segera". -->
+  <defs>
+    <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="11" cy="11" r="1" fill="#5865F2" fill-opacity=".17"/>
+    </pattern>
+  </defs>
+  <rect width="360" height="640" fill="#F3F4FE"/>
+  <rect width="360" height="640" fill="url(#dots)"/>
+  <g transform="translate(105 249) scale(2.5)" stroke="#8790F6" stroke-width="1.5" stroke-linejoin="round">
+    <path d="M18 12h24a6 6 0 016 6v16a6 6 0 01-6 6H34l-4 5-4-5h-8a6 6 0 01-6-6V18a6 6 0 016-6z" fill="#FFFFFF"/>
+  </g>
+</svg>
