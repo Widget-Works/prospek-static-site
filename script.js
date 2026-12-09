@@ -27,10 +27,20 @@ function buildWaUrl(number, base, search) {
     return 'https://wa.me/' + number + '?text=' + encodeURIComponent(text);
 }
 
-// Indonesian mobile numbers (WhatsApp), as typed: 08xx or 628xx, 10-14 digits. The receiving
-// workflow applies the same rule.
+// Normalise a typed or pasted Indonesian mobile number: drop spaces, dashes, dots and a
+// leading "+", then make the prefix consistently 62 (0xx and bare 8xx become 628xx). The
+// normalised value is what we validate and send; the receiving workflow applies the same rule.
+function normalizeWaNumber(raw) {
+    let digits = String(raw || '').trim().replace(/[+\s.()-]/g, '');
+    if (!/^\d+$/.test(digits)) return '';
+    if (digits.startsWith('62')) return digits;
+    if (digits.startsWith('0')) return '62' + digits.slice(1);
+    if (digits.startsWith('8')) return '62' + digits;
+    return digits;
+}
+
 function isValidWaNumber(raw) {
-    return /^(62|0)8[0-9]{8,12}$/.test(String(raw || '').trim());
+    return /^628[0-9]{8,12}$/.test(normalizeWaNumber(raw));
 }
 
 function isValidEmail(value) {
@@ -317,7 +327,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 contact_name: val('contact_name'),
                 email: val('email'),
                 business_name: val('business_name'),
-                whatsapp: val('whatsapp'),
+                whatsapp: normalizeWaNumber(val('whatsapp')),
                 segment: val('segment'),
                 team_size: val('team_size'),
                 monthly_chats: val('monthly_chats'),

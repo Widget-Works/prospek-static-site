@@ -323,7 +323,7 @@
         </div>
     </section>
 
-    <!-- Trial request form. Posts JSON to the trial webhook; the website and fill_ms fields ride along for the bot filter. -->
+    <!-- Trial request form. Posts JSON to the trial webhook; the website honeypot rides along for the bot filter (fill_ms is computed in script.js). -->
     <section class="trial section" id="trial" aria-labelledby="trial-title">
         <div class="container">
             <div class="section-header">
@@ -430,7 +430,6 @@
                 <input type="hidden" name="utm_medium" id="f-utm-medium" value="">
                 <input type="hidden" name="utm_campaign" id="f-utm-campaign" value="">
                 <input type="hidden" name="utm_content" id="f-utm-content" value="">
-                <input type="hidden" name="fill_ms" id="f-fill-ms" value="">
 
                 <div class="trial-hp" aria-hidden="true">
                     <label for="f-website">Website</label>
