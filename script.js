@@ -1,11 +1,8 @@
 // ===== WhatsApp door, feature videos, trial request form =====
 
-// TODO (awaiting owner): the real sales WhatsApp number, digits only with country code (e.g. "628123456789").
-// While this is still the placeholder, every [data-wa-code] button links to the trial form (#trial) and reads "Minta trial".
-const PROSPEK_WA_NUMBER = "62XXXXXXXXXX";
-
-// Trial form fit check (provisional thresholds): poor fit = 2 or more of the flags in evaluateFit().
-const FIT_RULES = { minFlagsForPoorFit: 2 };
+// Official WhatsApp sales door, digits only with country code. wa.me links and the form error
+// fallback are built from this number.
+const PROSPEK_WA_NUMBER = "6287785582370";
 
 function isWaNumberConfigured(number) {
     return /^62\d{8,13}$/.test(number);
@@ -30,39 +27,32 @@ function buildWaUrl(number, base, search) {
     return 'https://wa.me/' + number + '?text=' + encodeURIComponent(text);
 }
 
-// Indonesian mobile numbers only (WhatsApp): 08xx, 8xx, 628xx or +628xx become 628xx.
-function normalizeWaNumber(raw) {
-    let digits = String(raw || '').replace(/[^\d]/g, '');
-    if (digits.startsWith('0')) digits = '62' + digits.slice(1);
-    else if (digits.startsWith('8')) digits = '62' + digits;
-    return /^628\d{7,12}$/.test(digits) ? digits : '';
+// Indonesian mobile numbers (WhatsApp), as typed: 08xx or 628xx, 10-14 digits. The receiving
+// workflow applies the same rule.
+function isValidWaNumber(raw) {
+    return /^(62|0)8[0-9]{8,12}$/.test(String(raw || '').trim());
+}
+
+function isValidEmail(value) {
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(value || '').trim());
 }
 
 function isValidInstagram(value) {
     return value === '' || /^@?[A-Za-z0-9._]{1,30}$/.test(value);
 }
 
-// Returns { fit: 'good' | 'poor', flags: [...] }. Segment "lainnya" is neutral.
-// Form segment values map to inbox labels: jualan_online = seller-online, bisnis_jasa = jasa, lainnya = segment-unknown.
-function evaluateFit(answers) {
-    const flags = [];
-    if (answers.wa_numbers === '0') flags.push('no_chat_motion');   // disqualifier 1
-    if (answers.monthly_chats === '<20') flags.push('low_volume');  // disqualifier 2
-    if (answers.team_size === 'solo') flags.push('no_team');        // disqualifier 3
-    return { fit: flags.length >= FIT_RULES.minFlagsForPoorFit ? 'poor' : 'good', flags: flags };
-}
-
-// Required-field messages name the fix.
+// Required-field messages name the fix. Fit answers are information only; nobody is rejected here.
 function validateTrialAnswers(a) {
     const errors = {};
+    if (!a.contact_name) errors['f-contact'] = 'Isi nama kamu dulu ya.';
+    if (!isValidEmail(a.email)) errors['f-email'] = 'Isi email yang valid, misalnya nama@usaha.id.';
     if (!a.business_name || a.business_name.length < 2) errors['f-name'] = 'Isi nama bisnismu dulu ya.';
+    if (!isValidWaNumber(a.whatsapp)) errors['f-wa'] = 'Tulis nomor WhatsApp yang valid, misalnya 0812xxxxxxxx.';
     if (!a.segment) errors['f-segment'] = 'Pilih salah satu jenis bisnis.';
     if (!a.team_size) errors['f-team'] = 'Pilih salah satu jawaban.';
     if (!a.wa_numbers) errors['f-numbers'] = 'Pilih salah satu jawaban.';
     if (!a.monthly_chats) errors['f-volume'] = 'Pilih salah satu jawaban.';
     if (!isValidInstagram(a.instagram)) errors['f-ig'] = 'Tulis akun Instagram seperti @namaakun, atau kosongkan saja.';
-    if (!normalizeWaNumber(a.whatsapp)) errors['f-wa'] = 'Tulis nomor WhatsApp yang valid, misalnya 0812xxxxxxxx.';
-    if (!a.how_found) errors['f-source'] = 'Pilih salah satu jawaban.';
     return errors;
 }
 
@@ -276,17 +266,27 @@ document.addEventListener('DOMContentLoaded', function() {
         currentYearSpan.textContent = new Date().getFullYear();
     }
 
-    // ===== TRIAL REQUEST FORM (gated, client-side fit check) =====
+    // ===== TRIAL REQUEST FORM =====
     const trialForm = document.getElementById('trialForm');
     if (trialForm) {
-        const soft = document.getElementById('trialSoft');
-        const good = document.getElementById('trialGood');
-        // Hidden fields: the form's own code plus the campaign from the page URL (cleaned like the WhatsApp codes).
+        const successPanel = document.getElementById('trialSuccess');
+        const errorMessage = document.getElementById('trialError');
+        const errorWaLink = document.getElementById('trialErrorWa');
+        const submitButton = document.getElementById('trialSubmit');
+        const endpoint = trialForm.getAttribute('data-endpoint');
+
+        // Hidden campaign fields, cleaned like the WhatsApp door codes.
         const pageParams = new URLSearchParams(window.location.search);
-        const utmSourceField = document.getElementById('f-utm-source');
-        const utmCampaignField = document.getElementById('f-utm-campaign');
-        if (utmSourceField) utmSourceField.value = cleanUtm(pageParams.get('utm_source'));
-        if (utmCampaignField) utmCampaignField.value = cleanUtm(pageParams.get('utm_campaign'));
+        const utmFields = { utm_source: 'f-utm-source', utm_medium: 'f-utm-medium', utm_campaign: 'f-utm-campaign', utm_content: 'f-utm-content' };
+        Object.keys(utmFields).forEach(key => {
+            const field = document.getElementById(utmFields[key]);
+            if (field) field.value = cleanUtm(pageParams.get(key));
+        });
+        if (errorWaLink) errorWaLink.href = 'https://wa.me/' + PROSPEK_WA_NUMBER;
+
+        // fill_ms: time between the first focus in the form and the submit; read server-side as a bot signal.
+        let firstFocusAt = null;
+        trialForm.addEventListener('focusin', () => { if (firstFocusAt === null) firstFocusAt = Date.now(); });
 
         const val = name => {
             const el = trialForm.elements[name];
@@ -311,22 +311,30 @@ document.addEventListener('DOMContentLoaded', function() {
         trialForm.addEventListener('input', e => { if (e.target.id) clearError(e.target.id); if (e.target.name === 'segment') clearError('f-segment'); });
         trialForm.addEventListener('change', e => { if (e.target.id) clearError(e.target.id); if (e.target.name === 'segment') clearError('f-segment'); });
 
-        trialForm.addEventListener('submit', event => {
+        trialForm.addEventListener('submit', async event => {
             event.preventDefault();
             const answers = {
+                contact_name: val('contact_name'),
+                email: val('email'),
                 business_name: val('business_name'),
+                whatsapp: val('whatsapp'),
                 segment: val('segment'),
                 team_size: val('team_size'),
-                wa_numbers: val('wa_numbers'),
                 monthly_chats: val('monthly_chats'),
+                wa_numbers: val('wa_numbers'),
                 instagram: val('instagram'),
-                whatsapp: val('whatsapp'),
                 how_found: val('how_found'),
-                source_code: val('source_code'),
                 utm_source: val('utm_source'),
-                utm_campaign: val('utm_campaign')
+                utm_medium: val('utm_medium'),
+                utm_campaign: val('utm_campaign'),
+                utm_content: val('utm_content'),
+                src_code: val('src_code'),
+                page_url: window.location.href,
+                website: val('website'),
+                fill_ms: firstFocusAt === null ? 0 : Date.now() - firstFocusAt
             };
-            ['f-name', 'f-segment', 'f-team', 'f-numbers', 'f-volume', 'f-ig', 'f-wa', 'f-source'].forEach(clearError);
+            ['f-contact', 'f-email', 'f-name', 'f-wa', 'f-segment', 'f-team', 'f-numbers', 'f-volume', 'f-ig'].forEach(clearError);
+            if (errorMessage) errorMessage.hidden = true;
             const errors = validateTrialAnswers(answers);
             const errorIds = Object.keys(errors);
             if (errorIds.length > 0) {
@@ -336,26 +344,24 @@ document.addEventListener('DOMContentLoaded', function() {
                 if (focusTarget) focusTarget.focus();
                 return;
             }
-
-            // TODO (awaiting owner): when form.dataset.endpoint is a real URL, send `answers` there (and decide what "sent" looks like).
-            // Until then nothing leaves the page: the answers only drive the fit check below.
-            const result = evaluateFit(answers);
-            trialForm.hidden = true;
-            const panel = result.fit === 'poor' ? soft : good;
-            if (panel) { panel.hidden = false; panel.focus(); }
+            if (!endpoint) return;
+            if (submitButton) submitButton.disabled = true;
+            try {
+                const response = await fetch(endpoint, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(answers)
+                });
+                if (!response.ok) throw new Error('HTTP ' + response.status);
+                trialForm.hidden = true;
+                if (successPanel) { successPanel.hidden = false; successPanel.focus(); }
+            } catch (err) {
+                if (errorMessage) errorMessage.hidden = false;
+                if (submitButton) submitButton.disabled = false;
+            }
         });
-
-        const editButton = document.querySelector('[data-trial-edit]');
-        if (editButton) {
-            editButton.addEventListener('click', () => {
-                if (soft) soft.hidden = true;
-                trialForm.hidden = false;
-                const firstField = document.getElementById('f-name');
-                if (firstField) firstField.focus();
-            });
-        }
     }
-    // ===== END TRIAL REQUEST FORM =====
+        // ===== END TRIAL REQUEST FORM =====
 
     // ===== REGISTRATION FORM VALIDATION =====
     const registrationForm = document.getElementById('registrationForm');

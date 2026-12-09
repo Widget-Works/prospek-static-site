@@ -674,4 +674,10 @@ h3 { font-size: 32px; line-height: 1.4; margin-bottom: 1.5rem; }
     .btn, .trial-form .form-input { transition: none; }
     .btn-primary:hover { transform: none; }
 }
+
+/* Honeypot field: in the DOM for bots, out of sight and out of the tab order for people. */
+.trial-hp { position: absolute; left: -10000px; top: auto; width: 1px; height: 1px; overflow: hidden; }
+
+.trial-error { max-width: 640px; margin: 16px auto 0; padding: 16px 24px; border-radius: var(--radius-xl); border: 1px solid var(--ruby-9); background: var(--color-surface); color: var(--color-text); font-size: 15px; line-height: 24px; }
+.trial-error a { color: var(--brand-500); font-weight: 600; }
 /* ===== END ===== */
