@@ -328,10 +328,12 @@
         <div class="container">
             <div class="section-header">
                 <h2 class="section-title" id="trial-title">Minta trial Prospek</h2>
-                <p class="section-lead">Isi formulir singkat ini. Tim kami tinjau permintaan trial-mu, lalu kami lanjut lewat WhatsApp.</p>
+                <p class="section-lead">Chat kami di WhatsApp untuk minta trial. Tim kami tinjau permintaan trial-mu, lalu kami lanjut dari sana.</p>
+                <p><a href="https://wa.me/6287785582370" class="btn btn-primary btn-large" data-wa-code="WEB-TRIAL" data-wa-label="Minta trial lewat WhatsApp">Minta trial lewat WhatsApp</a></p>
             </div>
+            <!-- Trial form hidden until the n8n webhook prospek-trial-request is live (E3). Remove hidden to restore. -->
 
-            <form class="trial-form" id="trialForm" data-endpoint="https://control.widgetworks.id/webhook/prospek-trial-request" novalidate>
+            <form class="trial-form" id="trialForm" hidden data-endpoint="https://control.widgetworks.id/webhook/prospek-trial-request" novalidate>
                 <div class="field">
                     <label for="f-contact">Nama kamu</label>
                     <input class="form-input" type="text" id="f-contact" name="contact_name" autocomplete="name" required aria-describedby="err-f-contact">

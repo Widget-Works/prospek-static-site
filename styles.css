@@ -633,6 +633,7 @@ h3 { font-size: 32px; line-height: 1.4; margin-bottom: 1.5rem; }
 /* ----- Trial request form ----- */
 .trial { background: var(--brand-50); }
 .trial-form { max-width: 640px; margin: 0 auto; display: grid; gap: 20px; background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-xl); padding: 32px; box-shadow: var(--shadow-card); }
+.trial-form[hidden] { display: none; }
 .trial-form label,
 .trial-form legend { display: block; padding: 0; margin: 0 0 6px; font-size: 15px; line-height: 22px; font-weight: 600; color: var(--color-text); }
 .trial-form .optional { font-weight: 400; color: var(--color-text-muted); }
