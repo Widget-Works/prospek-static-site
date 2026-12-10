@@ -1,0 +1,24 @@
+---
+// Detail page body for a blog post or use case.
+import Base from '../layouts/Base.astro';
+import { formatDate } from '../lib/content';
+
+interface Props { title: string; description: string; date: Date; lang: string; path: string; back: { href: string; label: string } }
+const { title, description, date, lang, path, back } = Astro.props;
+---
+<Base title={`${title} - Prospek`} description={description} path={path} lang={lang} bodyClass="page-doc">
+    <article class="doc container">
+        <header class="doc-head">
+            <p class="doc-back"><a href={back.href}>{back.label}</a></p>
+            <h1 class="content-title">{title}</h1>
+            <p class="content-last-updated"><time datetime={date.toISOString().slice(0, 10)}>{formatDate(date)}</time></p>
+        </header>
+        <div class="content-article">
+            <slot />
+        </div>
+        <aside class="doc-cta">
+            <p>Mau coba Prospek untuk bisnismu?</p>
+            <a href="/#trial" class="btn btn-primary">Minta trial</a>
+        </aside>
+    </article>
+</Base>

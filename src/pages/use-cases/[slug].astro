@@ -1,0 +1,24 @@
+---
+import EntryPage from '../../components/EntryPage.astro';
+import { render } from 'astro:content';
+import { published } from '../../lib/content';
+
+// Only published entries get a page; drafts are never built.
+export async function getStaticPaths() {
+  const entries = await published('use-cases');
+  return entries.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+---
+<EntryPage
+  title={entry.data.title}
+  description={entry.data.description}
+  date={entry.data.date}
+  lang={entry.data.lang}
+  path={`/use-cases/${entry.id}.html`}
+  back={{ href: '/use-cases/', label: 'Semua use case' }}
+>
+    <Content />
+</EntryPage>

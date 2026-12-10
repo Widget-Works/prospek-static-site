@@ -1,0 +1,151 @@
+/* Prospek design tokens */
+:root {
+
+  --brand-50:  #F3F4FE;
+  --brand-100: #E8E9FD;
+  --brand-200: #D0D4FB;
+  --brand-300: #B4BAF9;
+  --brand-400: #8790F6;
+  --brand-500: #5865F2;
+  --brand-600: #4954CB;
+  --brand-700: #3B44A4;
+  --brand-800: #2C337E;
+  --brand-900: #1F245B;
+
+  --slate-1:  #FCFCFD;
+  --slate-2:  #F9F9FB;
+  --slate-3:  #F0F0F3;
+  --slate-4:  #E8E8EC;
+  --slate-5:  #E0E1E6;
+  --slate-6:  #D9D9E0;
+  --slate-7:  #CDCED6;
+  --slate-8:  #B9BBC6;
+  --slate-9:  #8B8D98;
+  --slate-10: #80838D;
+  --slate-11: #60646C;
+  --slate-12: #1C2024;
+  --white:    #FFFFFF;
+
+  --teal-1:  #FAFEFD;
+  --teal-2:  #F3FBF9;
+  --teal-3:  #E0F8F3;
+  --teal-4:  #CCF3EA;
+  --teal-5:  #B8EAE0;
+  --teal-6:  #A1DED2;
+  --teal-7:  #83CDC1;
+  --teal-8:  #53B9AB;
+  --teal-9:  #12A594;
+  --teal-10: #0D9B8A;
+  --teal-11: #008573;
+  --teal-12: #0D3D38;
+
+  --amber-3:  #FFF7C2;
+  --amber-6:  #F3D673;
+  --amber-9:  #FFC53D;
+  --amber-11: #AB6400;
+  --amber-12: #4F3422;
+
+  --ruby-3:  #FEEAED;
+  --ruby-6:  #F8BFC8;
+  --ruby-9:  #E54666;
+  --ruby-11: #CA244D;
+  --ruby-12: #64172B;
+
+  --color-bg-page:     var(--slate-1);
+  --color-bg-app:      var(--slate-2);
+  --color-surface:     var(--white);
+  --color-text:        var(--slate-12);
+  --color-text-muted:  var(--slate-11);
+  --color-border:      var(--slate-5);
+  --color-border-strong: var(--slate-7);
+  --color-action:      var(--brand-500);
+  --color-action-hover: var(--brand-600);
+  --color-action-text: var(--white);
+  --color-link:        var(--brand-500);
+  --color-link-on-grey: var(--brand-600);
+  --color-focus-ring:  var(--brand-200);
+  --color-success-bg: var(--teal-3);  --color-success-fg: var(--teal-12); --color-success-line: var(--teal-6); --color-success-icon: var(--teal-11);
+  --color-warn-bg:    var(--amber-3); --color-warn-fg:    var(--amber-12); --color-warn-line:    var(--amber-6); --color-warn-icon: var(--amber-11);
+  --color-danger-bg:  var(--ruby-3);  --color-danger-fg:  var(--ruby-11);  --color-danger-line:  var(--ruby-6);
+  --color-on-dark:    var(--white);
+}
+
+:root, .pat-scope {
+  --pat-scale: 1;
+  --bg-base: var(--slate-1);
+  --pat-ink: 88 101 242;
+
+  --bg-dots: radial-gradient(circle at 50% 50%, rgb(var(--pat-ink) / .17) calc(1px * var(--pat-scale)), transparent calc(1.7px * var(--pat-scale)));
+  --bg-dots-size: calc(22px * var(--pat-scale)) calc(22px * var(--pat-scale));
+
+  --bg-ledger:
+    linear-gradient(to right, rgb(var(--pat-ink) / .07) calc(1px * var(--pat-scale)), transparent calc(1px * var(--pat-scale))),
+    linear-gradient(to bottom, rgb(var(--pat-ink) / .09) calc(1px * var(--pat-scale)), transparent calc(1px * var(--pat-scale)));
+  --bg-ledger-size: calc(128px * var(--pat-scale)) 100%, 100% calc(32px * var(--pat-scale));
+
+  --bg-bubbles: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120' fill='none' stroke='%235865F2' stroke-opacity='.19' stroke-width='1.25' stroke-linejoin='round'%3E%3Cpath d='M18 12h24a6 6 0 016 6v16a6 6 0 01-6 6H34l-4 5-4-5h-8a6 6 0 01-6-6V18a6 6 0 016-6z'/%3E%3Cpath d='M78 66h24a6 6 0 016 6v16a6 6 0 01-6 6H94l-4 5-4-5h-8a6 6 0 01-6-6V72a6 6 0 016-6z'/%3E%3C/svg%3E");
+  --bg-bubbles-size: calc(120px * var(--pat-scale)) calc(120px * var(--pat-scale));
+
+  --bg-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .11 0 0 0 0 .13 0 0 0 0 .14 0 0 0 .16 -.05'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --bg-wash:
+    radial-gradient(60% 70% at 92% 6%, var(--brand-100), transparent 70%),
+    radial-gradient(50% 60% at 4% 100%, var(--brand-50), transparent 75%);
+  --bg-grain-wash: var(--bg-grain), var(--bg-wash);
+  --bg-grain-wash-size: calc(200px * var(--pat-scale)) calc(200px * var(--pat-scale)), auto, auto;
+
+  --bg-default: var(--bg-dots);
+  --bg-default-size: var(--bg-dots-size);
+}
+.pat-scope--video { --pat-scale: 1.5; }
+
+:root {
+  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display-opsz: "opsz" 32;
+  --font-features: "cv11", "ss03";
+  --weight-regular: 400; --weight-medium: 500; --weight-semibold: 600; --weight-bold: 700;
+
+  --text-display-size: 64px; --text-display-lh: 68px; --text-display-weight: 700; --text-display-track: -0.035em;
+  --text-h1-size: 44px;      --text-h1-lh: 50px;      --text-h1-weight: 700;      --text-h1-track: -0.03em;
+  --text-h2-size: 32px;      --text-h2-lh: 40px;      --text-h2-weight: 600;      --text-h2-track: -0.025em;
+  --text-h3-size: 22px;      --text-h3-lh: 30px;      --text-h3-weight: 600;      --text-h3-track: -0.015em;
+  --text-body-size: 16px;    --text-body-lh: 26px;    --text-body-weight: 400;    --text-body-track: 0;
+  --text-small-size: 14px;   --text-small-lh: 22px;   --text-small-weight: 400;   --text-small-track: 0;
+  --text-label-size: 12px;   --text-label-lh: 16px;   --text-label-weight: 500;   --text-label-track: 0.06em;
+
+  --text-display-size-sm: 38px; --text-display-lh-sm: 42px;
+  --text-h1-size-sm: 32px;      --text-h1-lh-sm: 38px;
+  --text-h2-size-sm: 26px;      --text-h2-lh-sm: 32px;
+  --measure-body: 68ch;
+
+  --video-w: 1080px; --video-h: 1920px;
+  --video-safe-top: 230px; --video-safe-bottom: 180px; --video-safe-side: 72px;
+  --video-headline-size: 96px;  --video-headline-lh: 112px; --video-headline-weight: 700; --video-headline-track: -0.03em;
+  --video-caption-l-size: 80px; --video-caption-l-lh: 96px; --video-caption-l-weight: 700; --video-caption-l-track: -0.03em;
+  --video-caption-m-size: 60px; --video-caption-m-lh: 76px; --video-caption-m-weight: 600; --video-caption-m-track: -0.02em;
+  --video-caption-s-size: 48px; --video-caption-s-lh: 60px; --video-caption-s-weight: 500; --video-caption-s-track: -0.01em;
+  --video-ui-name-size: 56px;   --video-ui-meta-size: 44px;  --video-ui-chip-size: 32px; --video-ui-min-size: 32px;
+  --video-label-size: 34px;
+}
+
+:root {
+
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-pill: 999px;
+
+  --space-1: 4px;  --space-2: 8px;  --space-3: 12px; --space-4: 16px; --space-5: 20px; --space-6: 24px;
+  --space-8: 32px; --space-10: 40px; --space-12: 48px; --space-16: 64px; --space-20: 80px; --space-24: 96px;
+  --gutter: 16px;
+
+  --shadow-card: 0 1px 2px rgba(28, 32, 36, .04);
+  --shadow-pop:  0 12px 32px -12px rgba(28, 32, 36, .18), 0 2px 6px rgba(28, 32, 36, .05);
+  --shadow-btn:  0 1px 2px rgba(59, 68, 164, .25);
+  --ring-focus:  0 0 0 1px var(--brand-500), 0 0 0 4px var(--brand-200);
+
+  --ease-out: cubic-bezier(.2, .7, .2, 1);
+  --dur-fast: 150ms;
+  --dur-base: 200ms;
+  --dur-slow: 300ms;
+}

@@ -1,0 +1,15 @@
+---
+import Base from '../../layouts/Base.astro';
+import EntryList from '../../components/EntryList.astro';
+import { published } from '../../lib/content';
+
+const items = await published('blog');
+---
+<Base title="Blog - Prospek" description="Artikel dari tim Prospek tentang mengelola chat WhatsApp dan Instagram untuk bisnis." path="/blog/" noindex={items.length === 0} bodyClass="page-doc">
+    <div class="doc container">
+        <header class="doc-head">
+            <h1 class="content-title">Blog</h1>
+        </header>
+        <EntryList items={items} base="/blog/" empty="Belum ada artikel." />
+    </div>
+</Base>

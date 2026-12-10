@@ -1,0 +1,21 @@
+---
+// Index of published entries for a collection. Shows a plain note when nothing is published yet.
+import { formatDate } from '../lib/content';
+
+interface Item { id: string; data: { title: string; description: string; date: Date } }
+interface Props { items: Item[]; base: string; empty: string }
+const { items, base, empty } = Astro.props;
+---
+{items.length === 0 ? (
+  <p class="entry-empty">{empty}</p>
+) : (
+  <ol class="entry-list">
+    {items.map((e) => (
+      <li class="entry-row">
+        <h2 class="entry-title"><a href={`${base}${e.id}.html`}>{e.data.title}</a></h2>
+        <p class="entry-desc">{e.data.description}</p>
+        <time class="entry-date" datetime={e.data.date.toISOString().slice(0, 10)}>{formatDate(e.data.date)}</time>
+      </li>
+    ))}
+  </ol>
+)}
