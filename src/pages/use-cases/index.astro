@@ -1,0 +1,15 @@
+---
+import Base from '../../layouts/Base.astro';
+import EntryList from '../../components/EntryList.astro';
+import { published } from '../../lib/content';
+
+const items = await published('use-cases');
+---
+<Base title="Use case - Prospek" description="Cara berbagai jenis bisnis memakai Prospek untuk chat WhatsApp dan Instagram." path="/use-cases/" noindex={items.length === 0} bodyClass="page-doc">
+    <div class="doc container">
+        <header class="doc-head">
+            <h1 class="content-title">Use case</h1>
+        </header>
+        <EntryList items={items} base="/use-cases/" empty="Belum ada use case." />
+    </div>
+</Base>
