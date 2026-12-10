@@ -14,6 +14,8 @@ const emptyIndexes = ['blog', 'use-cases'].filter((d) => !hasPublished(d)).map((
 export default defineConfig({
   site: 'https://prospek.app',
   output: 'static',
+  // Keep the HTML readable and the GA4 snippet byte-for-byte as on the landing branch.
+  compressHTML: false,
   trailingSlash: 'ignore',
   build: {
     // 'preserve' keeps the old URLs: src/pages/privacy-policy.astro -> /privacy-policy.html,
