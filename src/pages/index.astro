@@ -1,0 +1,360 @@
+---
+import Base from '../layouts/Base.astro';
+
+const check = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>';
+
+// Feature videos. data-video-src stays empty until the video exists; script.js swaps in a player then.
+const videos = [
+  { id: 'V02', title: 'Setiap chat ada yang pegang', benefit: 'Tiap chat jelas ditangani siapa, tanpa tracker Excel terpisah.' },
+  { id: 'V05', title: 'Tunda: follow-up muncul lagi', benefit: 'Chat yang butuh follow-up bisa ditunda, lalu muncul lagi saat waktunya.' },
+  { id: 'V03', title: 'Siapa kirim apa', benefit: 'Pesan yang dikirim dari Prospek tercatat atas nama agennya, tanpa tanda tangan manual di chat.' },
+  { id: 'V04', title: 'Serah terima tanpa grup WA', benefit: 'Tulis catatan serah-terima di chat, lalu tugaskan ke rekan berikutnya.' },
+  { id: 'V06', title: 'Satu inbox WhatsApp + Instagram', benefit: 'Chat WhatsApp dan Instagram DM masuk ke satu tempat, dipakai bersama satu tim.' },
+  { id: 'V07', title: 'Data pelanggan di samping chat', benefit: 'Isi Data Kustom di panel chat, lalu pakai sebagai filter dan tampilan pipeline.' },
+  { id: 'V10', title: 'Tautkan sekali, seluruh tim pakai', benefit: 'Tautkan WhatsApp sekali, lalu seluruh tim bisa membalas dari nomor yang sama.' },
+  { id: 'V08', title: 'Broadcast tanpa dijaga', benefit: 'Pilih segmen, jadwalkan, dan biarkan pengiriman dibagi per batch.' },
+];
+const poster = '/assets/video-poster-placeholder.svg';
+---
+<Base
+  title="Prospek - Kelola Penjualan WhatsApp Kamu Tanpa Ribet"
+  description="Prospek membantu tim kelola chat WhatsApp dan Instagram dari satu inbox: setiap chat bisa ditugaskan, punya status, dan follow-up tidak terlewat."
+  keywords="CRM WhatsApp, CRM, follow-up pelanggan, prospek, penjualan"
+  path="/"
+  home
+>
+    <!-- Hero: the head, one paragraph and the actions beside the real inbox screenshot. -->
+    <section class="hero" aria-labelledby="hero-title">
+        <div class="container hero-grid">
+            <div class="hero-text">
+                <h1 class="hero-title" id="hero-title">
+                    Kelola Penjualan<br>
+                    <span class="highlight-text">WhatsApp Kamu</span><br>
+                    Tanpa Ribet
+                </h1>
+                <p class="hero-description">
+                    Chat WhatsApp dan Instagram dari pelanggan masuk ke satu inbox untuk timmu. Setiap chat bisa ditugaskan ke satu orang, punya status, dan bisa ditunda sampai waktunya follow-up.
+                </p>
+                <div class="hero-buttons">
+                    <a href="#trial" class="btn btn-primary btn-large" data-wa-code="WEB-HERO" data-wa-label="Tanya lewat WhatsApp">Minta trial</a>
+                    <a href="#trial" class="btn btn-secondary btn-large" data-wa-only hidden>Minta trial</a>
+                </div>
+            </div>
+            <figure class="hero-shot">
+                <img src="/assets/hero.jpg" alt="Tampilan inbox Prospek: daftar percakapan pelanggan di kiri, isi chat yang dipilih di kanan" width="1044" height="796" fetchpriority="high" decoding="async">
+            </figure>
+        </div>
+    </section>
+
+    <!-- The four short promises that sat under the hero buttons, set as their own ruled row. -->
+    <section class="facts" aria-label="Yang kamu dapat">
+        <ul class="container facts-list">
+            <li class="feature-item"><span class="checkmark" set:html={check} /><span>Pakai Nomor WhatsApp yang Sudah Ada</span></li>
+            <li class="feature-item"><span class="checkmark" set:html={check} /><span>Tunda Chat sampai Waktunya Follow-Up</span></li>
+            <li class="feature-item"><span class="checkmark" set:html={check} /><span>Rekam Informasi Pelanggan</span></li>
+            <li class="feature-item"><span class="checkmark" set:html={check} /><span>Bisa Ajak Tim CS Kamu</span></li>
+        </ul>
+    </section>
+
+    <!-- Features: a bento of product screenshots, one tile without a picture. -->
+    <section class="features section" id="features" aria-labelledby="features-title">
+        <div class="container">
+            <div class="section-head">
+                <h2 class="section-title" id="features-title">Apa Saja Fitur Prospek?</h2>
+            </div>
+
+            <div class="bento">
+                <article class="feature-card tile tile--follow">
+                    <div class="tile-text">
+                        <h3>Tunda Chat, Follow-Up Tepat Waktu</h3>
+                        <p>Tunda chat sampai waktu yang kamu pilih. Chat muncul lagi saat waktunya, jadi tidak terlewat.</p>
+                    </div>
+                    <div class="tile-shot tile-shot--small">
+                        <img src="/assets/feature-follow-up.png" alt="Menu Tunda Percakapan dengan pilihan hingga besok dan hingga minggu depan" width="253" height="208" loading="lazy" decoding="async">
+                    </div>
+                </article>
+
+                <article class="feature-card tile tile--lead">
+                    <div class="tile-text">
+                        <h3>Rekam Informasi Pelanggan Dengan Lengkap</h3>
+                        <p>Lihat informasi pelanggan secara menyeluruh dalam satu tampilan pencatatan yang kamu perlukan untuk bisnismu.</p>
+                    </div>
+                    <div class="tile-shot">
+                        <img src="/assets/feature-custom-attribute.png" alt="Rekam Informasi Pelanggan" width="1353" height="846" loading="lazy" decoding="async">
+                    </div>
+                </article>
+
+                <article class="feature-card tile tile--team">
+                    <div class="tile-text">
+                        <h3>Kolaborasi dengan Timmu</h3>
+                        <p>Ajak timmu membalas pesan pelanggan bersama di Prospek. Tugaskan percakapan ke tim dan pantau performa agent kamu.</p>
+                    </div>
+                    <div class="tile-shot">
+                        <img src="/assets/feature-collaborate.png" alt="Kolaborasi dengan Tim" width="568" height="280" loading="lazy" decoding="async">
+                    </div>
+                </article>
+
+                <article class="feature-card tile tile--connect">
+                    <div class="tile-text">
+                        <h3>Hubungkan dengan WhatsApp</h3>
+                        <p>Hubungkan WhatsApp kamu ke Prospek dalam beberapa langkah mudah.</p>
+                    </div>
+                    <p class="tile-statement">Semua chat pelanggan dari tim kamu rapi di satu tempat.</p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Feature videos. Each .video-frame has data-video-src (empty until the video exists) and data-video-poster. No autoplay; posters load lazily. -->
+    <section class="videos section" id="video" aria-labelledby="video-title">
+        <div class="container">
+            <div class="section-head section-head--split">
+                <h2 class="section-title" id="video-title">Lihat cara kerjanya, satu fitur per video</h2>
+                <p class="section-lead">Video pendek, tiap video membahas satu fitur. Videonya sedang kami siapkan.</p>
+            </div>
+
+            <ul class="video-grid" tabindex="0" aria-label="Daftar video fitur, geser untuk melihat semua">
+                {videos.map((v) => (
+                    <li>
+                        <article class="video-card" data-video-id={v.id}>
+                            <div class="video-frame" data-video-src="" data-video-poster={poster}>
+                                <img src={poster} alt="" width="360" height="640" loading="lazy" decoding="async">
+                                <span class="video-soon">Segera</span>
+                            </div>
+                            <h3 class="video-title">{v.title}</h3>
+                            <p class="video-benefit">{v.benefit}</p>
+                        </article>
+                    </li>
+                ))}
+            </ul>
+
+            <div class="video-foot">
+                <p class="video-note">Batching dan throttling mengurangi, tapi tidak menghilangkan, risiko nomor WhatsApp dibatasi (banned). Mulai dari batch kecil, lalu naikkan pelan-pelan.</p>
+                <div class="video-cta">
+                    <p>Mau lihat langsung untuk bisnismu? Demo langsung tersedia kalau kamu minta.</p>
+                    <a href="#trial" class="btn btn-primary" data-wa-code="WEB-VIDEO" data-wa-label="Tanya lewat WhatsApp">Minta trial</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trial request form. Posts JSON to the trial webhook; the website honeypot rides along for the bot filter (fill_ms is computed in script.js). -->
+    <section class="trial section" id="trial" aria-labelledby="trial-title">
+        <div class="container trial-grid">
+            <div class="trial-head">
+                <h2 class="section-title" id="trial-title">Minta trial Prospek</h2>
+                <p class="section-lead">Isi formulir singkat ini. Tim kami tinjau permintaan trial-mu, lalu kami lanjut lewat WhatsApp.</p>
+            </div>
+
+            <div class="trial-panel">
+                <form class="trial-form" id="trialForm" data-endpoint="https://control.widgetworks.id/webhook/prospek-trial-request" novalidate>
+                    <div class="field field--half">
+                        <label for="f-contact">Nama kamu</label>
+                        <input class="form-input" type="text" id="f-contact" name="contact_name" autocomplete="name" required aria-describedby="err-f-contact">
+                        <p class="field-error" id="err-f-contact"></p>
+                    </div>
+
+                    <div class="field field--half">
+                        <label for="f-email">Email</label>
+                        <input class="form-input" type="email" id="f-email" name="email" autocomplete="email" required aria-describedby="err-f-email">
+                        <p class="field-error" id="err-f-email"></p>
+                    </div>
+
+                    <div class="field">
+                        <label for="f-name">Nama bisnis</label>
+                        <input class="form-input" type="text" id="f-name" name="business_name" autocomplete="organization" required aria-describedby="err-f-name">
+                        <p class="field-error" id="err-f-name"></p>
+                    </div>
+
+                    <div class="field">
+                        <label for="f-wa">Nomor WhatsApp bisnis yang mau dihubungkan</label>
+                        <input class="form-input" type="tel" id="f-wa" name="whatsapp" placeholder="0812xxxxxxxx" autocomplete="tel" inputmode="tel" required aria-describedby="hint-f-wa err-f-wa">
+                        <p class="field-hint" id="hint-f-wa">Nomor WhatsApp bisnis kamu yang akan dihubungkan ke Prospek, contoh 0812xxxxxxxx.</p>
+                        <p class="field-error" id="err-f-wa"></p>
+                    </div>
+
+                    <fieldset class="field field-choice" id="f-segment" aria-describedby="hint-f-segment err-f-segment">
+                        <legend>Bisnismu paling dekat dengan yang mana?</legend>
+                        <div class="choice-row">
+                            <label class="choice"><input type="radio" name="segment" value="jualan_online" required> Jualan online</label>
+                            <label class="choice"><input type="radio" name="segment" value="bisnis_jasa"> Bisnis jasa</label>
+                            <label class="choice"><input type="radio" name="segment" value="lainnya"> Lainnya</label>
+                        </div>
+                        <p class="field-hint" id="hint-f-segment">Contoh: jualan online lewat Instagram atau WhatsApp; bisnis jasa seperti kursus, kebersihan, atau salon.</p>
+                        <p class="field-error" id="err-f-segment"></p>
+                    </fieldset>
+
+                    <div class="field">
+                        <label for="f-team">Berapa orang yang membalas chat pelanggan?</label>
+                        <select class="form-input" id="f-team" name="team_size" required aria-describedby="err-f-team">
+                            <option value="">Pilih salah satu</option>
+                            <option value="solo">Hanya saya sendiri</option>
+                            <option value="2-3">2 sampai 3 orang</option>
+                            <option value="4-10">4 sampai 10 orang</option>
+                            <option value="10+">Lebih dari 10 orang</option>
+                        </select>
+                        <p class="field-error" id="err-f-team"></p>
+                    </div>
+
+                    <div class="field">
+                        <label for="f-volume">Kira-kira berapa chat dari pelanggan yang masuk tiap bulan?</label>
+                        <select class="form-input" id="f-volume" name="monthly_chats" required aria-describedby="hint-f-volume err-f-volume">
+                            <option value="">Pilih salah satu</option>
+                            <option value="<20">Kurang dari 20</option>
+                            <option value="20-100">20 sampai 100</option>
+                            <option value="101-500">101 sampai 500</option>
+                            <option value="500+">Lebih dari 500</option>
+                        </select>
+                        <p class="field-hint" id="hint-f-volume">Hitung WhatsApp dan Instagram DM. Perkiraan kasar sudah cukup.</p>
+                        <p class="field-error" id="err-f-volume"></p>
+                    </div>
+
+                    <div class="field">
+                        <label for="f-numbers">Berapa nomor WhatsApp yang dipakai untuk melayani pelanggan?</label>
+                        <select class="form-input" id="f-numbers" name="wa_numbers" required aria-describedby="err-f-numbers">
+                            <option value="">Pilih salah satu</option>
+                            <option value="0">Belum ada</option>
+                            <option value="1">1 nomor</option>
+                            <option value="2-3">2 sampai 3 nomor</option>
+                            <option value="4+">4 nomor atau lebih</option>
+                        </select>
+                        <p class="field-error" id="err-f-numbers"></p>
+                    </div>
+
+                    <div class="field field--half">
+                        <label for="f-ig">Akun Instagram bisnis <span class="optional">(boleh dikosongkan)</span></label>
+                        <input class="form-input" type="text" id="f-ig" name="instagram" placeholder="@namaakun" autocomplete="off" autocapitalize="none" spellcheck="false" aria-describedby="err-f-ig">
+                        <p class="field-error" id="err-f-ig"></p>
+                    </div>
+
+                    <div class="field field--half">
+                        <label for="f-source">Kamu tahu Prospek dari mana? <span class="optional">(boleh dikosongkan)</span></label>
+                        <select class="form-input" id="f-source" name="how_found" aria-describedby="err-f-source">
+                            <option value="">Pilih salah satu</option>
+                            <option value="instagram">Instagram</option>
+                            <option value="iklan">Iklan</option>
+                            <option value="rekomendasi">Rekomendasi teman atau kenalan</option>
+                            <option value="google">Pencarian Google</option>
+                            <option value="pesan_wa">Pesan WhatsApp dari Prospek</option>
+                            <option value="lainnya">Lainnya</option>
+                        </select>
+                        <p class="field-error" id="err-f-source"></p>
+                    </div>
+
+                    <input type="hidden" name="src_code" id="f-src-code" value="WEB-TRIAL">
+                    <input type="hidden" name="utm_source" id="f-utm-source" value="">
+                    <input type="hidden" name="utm_medium" id="f-utm-medium" value="">
+                    <input type="hidden" name="utm_campaign" id="f-utm-campaign" value="">
+                    <input type="hidden" name="utm_content" id="f-utm-content" value="">
+
+                    <div class="trial-hp" aria-hidden="true">
+                        <label for="f-website">Website</label>
+                        <input class="form-input" type="text" id="f-website" name="website" tabindex="-1" autocomplete="off">
+                    </div>
+
+                    <p class="trial-consent">Kami pakai nama, email, nomor WhatsApp, dan info bisnis kamu hanya untuk memproses permintaan trial ini dan menghubungi kamu kembali. Detailnya ada di <a href="/privacy-policy.html">Privacy Policy</a>.</p>
+
+                    <button type="submit" class="btn btn-primary btn-full" id="trialSubmit">Kirim permintaan trial</button>
+                </form>
+
+                <!-- Success and error messages (shown by script.js). tabindex=-1 so focus can move here after submit. -->
+                <div class="trial-result trial-result--good" id="trialSuccess" tabindex="-1" hidden>
+                    <h3>Terima kasih.</h3>
+                    <p>Permintaan trial kamu sudah kami terima. Kami hubungi lewat WhatsApp dalam 1x24 jam kerja.</p>
+                </div>
+
+                <p class="trial-error" id="trialError" role="alert" hidden>Permintaan kamu belum terkirim. Coba lagi, atau chat kami langsung di <a id="trialErrorWa" href="https://wa.me/6287785582370" target="_blank" rel="noopener noreferrer">WhatsApp</a>.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing: one offer block, two plans side by side, the footnote under it. -->
+    <section class="pricing section" id="pricing" aria-labelledby="pricing-title">
+        <div class="container">
+            <div class="section-head">
+                <h2 class="section-title" id="pricing-title">Paket dan harga</h2>
+            </div>
+
+            <div class="plans">
+                <div class="plan plan--recommended">
+                    <h3 class="pricing-plan">Starter</h3>
+                    <p class="pricing-amount">
+                        <span class="currency">Rp</span><span class="amount">349rb</span>
+                        <span class="period">/ nomor WhatsApp / bulan</span>
+                    </p>
+                    <p class="pricing-description">Untuk UMKM yang ingin meningkatkan penjualan dengan cepat</p>
+                    <ul class="pricing-features">
+                        <li class="feature-item"><span class="checkmark" set:html={check} /><span>Pesan dan broadcast tanpa batas dari Prospek*</span></li>
+                        <li class="feature-item"><span class="checkmark" set:html={check} /><span>10 agen sudah termasuk. Butuh lebih? Hubungi kami.</span></li>
+                    </ul>
+                    <p class="plan-note">Paket tersedia</p>
+                    <a href="#trial" class="btn btn-primary btn-full" data-wa-code="WEB-PRICING-STARTER" data-wa-label="Hubungi Kami">Minta trial</a>
+                </div>
+
+                <div class="plan">
+                    <h3 class="pricing-plan">Advanced</h3>
+                    <p class="pricing-amount">
+                        <span class="currency">Rp</span><span class="amount">49rb</span>
+                        <span class="period">/ akun Instagram / bulan</span>
+                    </p>
+                    <p class="pricing-description">Untuk perusahaan yang ingin mengautomasi berbagai pekerjaan</p>
+                    <ul class="pricing-features">
+                        <li class="feature-item"><span class="checkmark" set:html={check} /><span>Pesan dan broadcast tanpa batas dari Prospek*</span></li>
+                        <li class="feature-item"><span class="checkmark" set:html={check} /><span>10 agen sudah termasuk. Butuh lebih? Hubungi kami.</span></li>
+                    </ul>
+                    <a href="#trial" class="btn btn-secondary btn-full" data-wa-code="WEB-PRICING-ADV" data-wa-label="Hubungi Kami">Minta trial</a>
+                </div>
+            </div>
+
+            <p class="pricing-footnote">* Prospek tidak membatasi jumlah atau menarik biaya per pesan. Batasan dan risiko dari WhatsApp tetap berlaku, jadi kirim broadcast bertahap.</p>
+        </div>
+    </section>
+
+    <!-- FAQ: native disclosure rows (keyboard and no-script friendly); script.js still toggles .active. -->
+    <section class="faq section" id="faq" aria-labelledby="faq-title">
+        <div class="container faq-grid">
+            <div class="section-head">
+                <h2 class="section-title" id="faq-title">Frequently Asked Questions</h2>
+            </div>
+
+            <div class="faq-list">
+                <details class="faq-item" name="faq">
+                    <summary class="faq-question">
+                        <h3>Apakah saya perlu ganti nomor WhatsApp?</h3>
+                        <span class="faq-toggle" aria-hidden="true"></span>
+                    </summary>
+                    <div class="faq-answer">
+                        <p>Tidak perlu. Prospek terhubung dengan aplikasi WhatsApp yang sudah kamu pakai, jadi nomor kamu tetap sama.</p>
+                        <p>Oh ya, aplikasi WhatsApp-mu pun tetap bisa dipakai barengan dengan Prospek.</p>
+                    </div>
+                </details>
+
+                <details class="faq-item" name="faq">
+                    <summary class="faq-question">
+                        <h3>Apakah ada biaya untuk kirim pesan atau broadcast?</h3>
+                        <span class="faq-toggle" aria-hidden="true"></span>
+                    </summary>
+                    <div class="faq-answer">
+                        <p>Prospek tidak menarik biaya per pesan atau per broadcast. Kamu cukup berlangganan paket Prospek, lalu balas dan kelola penjualanmu dari satu tempat.</p>
+                        <p>Untuk broadcast, batching dan throttling mengurangi, tapi tidak menghilangkan, risiko nomor WhatsApp dibatasi (banned). Mulai dari batch kecil, lalu naikkan pelan-pelan.</p>
+                    </div>
+                </details>
+
+                <details class="faq-item" name="faq">
+                    <summary class="faq-question">
+                        <h3>Bisa coba dulu sebelum berlangganan?</h3>
+                        <span class="faq-toggle" aria-hidden="true"></span>
+                    </summary>
+                    <div class="faq-answer">
+                        <p>Bisa, lewat permintaan trial. Isi formulir di bagian <a href="#trial">Minta trial</a>. Tim kami tinjau permintaanmu, lalu lanjut lewat WhatsApp. Ketentuan trial kami jelaskan di sana.</p>
+                    </div>
+                </details>
+
+                <div class="faq-cta">
+                    <p>Masih ada yang ingin ditanyakan?</p>
+                    <a href="#trial" class="btn btn-primary" data-wa-code="WEB-FAQ" data-wa-label="Tanya lewat WhatsApp">Minta trial</a>
+                </div>
+            </div>
+        </div>
+    </section>
+</Base>

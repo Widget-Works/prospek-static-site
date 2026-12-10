@@ -1,0 +1,67 @@
+---
+import Base from '../layouts/Base.astro';
+
+const check = '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>';
+---
+<!-- Registration page: live, not linked from any nav (mkt-daftar-1). The form posts to the registration-form webhook from script.js. -->
+<Base title="Register - Prospek" bodyClass="page-register" dynamicYear>
+    <section class="register" aria-labelledby="register-title">
+        <div class="container register-grid">
+            <div class="register-text">
+                <h1 class="register-title" id="register-title">
+                    Kelola Penjualan Kamu dengan Fitur Canggih Prospek
+                </h1>
+                <p class="lead">
+                    Prospek: CRM untuk WhatsApp personal Anda, membantu mengatur percakapan dengan prospek, mengatur pengingat follow-up, dan mengirim pesan broadcast dengan mudah tanpa ribet.
+                </p>
+                <ul class="register-features">
+                    <li class="feature-item"><span class="checkmark" set:html={check} /><span>Tidak Perlu Pakai Whatsapp Business API</span></li>
+                    <li class="feature-item"><span class="checkmark" set:html={check} /><span>Reminder Follow-Up</span></li>
+                    <li class="feature-item"><span class="checkmark" set:html={check} /><span>Tandai Percakapan</span></li>
+                    <li class="feature-item"><span class="checkmark" set:html={check} /><span>Kirim Broadcast Hanya Sekali Klik</span></li>
+                </ul>
+            </div>
+
+            <div class="registration-form-container">
+                <h2 class="register-form-title">
+                    Daftarkan akun Anda sebelum melanjutkan ke pembayaran
+                </h2>
+                <form action="#" method="POST" id="registrationForm" class="register-form">
+                    <div class="reg-field">
+                        <label for="account_name">Nama Bisnis</label>
+                        <input type="text" name="account_name" id="account_name" placeholder="Moon Bakery" class="form-input" autocomplete="organization">
+                        <p class="error-message" aria-live="polite"></p>
+                    </div>
+                    <div class="reg-field">
+                        <label for="user_name">Nama Pengguna</label>
+                        <input type="text" name="user_name" id="user_name" placeholder="Dewi Lestari" class="form-input" autocomplete="name">
+                        <p class="error-message" aria-live="polite"></p>
+                    </div>
+                    <div class="reg-field">
+                        <label for="phone">Nomor WhatsApp</label>
+                        <input type="tel" name="phone" id="phone" placeholder="08111111111" class="form-input" autocomplete="tel" inputmode="tel">
+                        <p class="error-message" aria-live="polite"></p>
+                    </div>
+                    <div class="reg-field">
+                        <label for="email">Email</label>
+                        <input type="email" name="email" id="email" placeholder="moon.bakery@gmail.com" class="form-input" autocomplete="email">
+                        <p class="error-message" aria-live="polite"></p>
+                    </div>
+                    <div class="reg-submit">
+                        <button type="submit" id="submitButton" class="btn btn-primary btn-full">
+                            <span class="button-text">Daftar</span>
+                            <span class="spinner" aria-hidden="true"></span>
+                        </button>
+                        <p id="formServerMessage" aria-live="polite"></p>
+                    </div>
+                    <p class="register-terms">
+                        Dengan mendaftar, kamu menyetujui <a href="/terms-of-service.html" target="_blank" rel="noopener">Syarat &amp; Ketentuan</a> dan <a href="/privacy-policy.html" target="_blank" rel="noopener">Kebijakan Privasi</a> Prospek.
+                    </p>
+                </form>
+                <p class="register-login">
+                    Sudah punya akun? <a href="https://web.prospek.app/app/">Login di sini</a>
+                </p>
+            </div>
+        </div>
+    </section>
+</Base>
