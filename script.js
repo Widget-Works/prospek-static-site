@@ -1,5 +1,106 @@
+// ===== WhatsApp door, feature videos, trial request form =====
+
+// Official WhatsApp sales door, digits only with country code. wa.me links and the form error
+// fallback are built from this number.
+const PROSPEK_WA_NUMBER = "6287785582370";
+
+function isWaNumberConfigured(number) {
+    return /^62\d{8,13}$/.test(number);
+}
+
+// utm values go into a visible chat message, so keep them lowercase, plain and short.
+function cleanUtm(value) {
+    return String(value || '').toLowerCase().trim().replace(/[^a-z0-9_-]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40);
+}
+
+// "WEB-HERO", or "WEB-HERO s=instagram c=2612-assign-seller" when the page URL carries utm_source / utm_campaign.
+// buildWaUrl() wraps it as "[CODE s=... c=...]" in the prefilled message.
+function buildSourceCode(base, search) {
+    const params = new URLSearchParams(search || '');
+    const source = cleanUtm(params.get('utm_source'));
+    const campaign = cleanUtm(params.get('utm_campaign'));
+    return base + (source ? ' s=' + source : '') + (campaign ? ' c=' + campaign : '');
+}
+
+function buildWaUrl(number, base, search) {
+    const text = 'Halo Prospek, saya mau tanya [' + buildSourceCode(base, search) + ']';
+    return 'https://wa.me/' + number + '?text=' + encodeURIComponent(text);
+}
+
+// Normalise a typed or pasted Indonesian mobile number: drop spaces, dashes, dots and a
+// leading "+", then make the prefix consistently 62 (0xx and bare 8xx become 628xx). The
+// normalised value is what we validate and send; the receiving workflow applies the same rule.
+function normalizeWaNumber(raw) {
+    let digits = String(raw || '').trim().replace(/[+\s.()-]/g, '');
+    if (!/^\d+$/.test(digits)) return '';
+    if (digits.startsWith('62')) return digits;
+    if (digits.startsWith('0')) return '62' + digits.slice(1);
+    if (digits.startsWith('8')) return '62' + digits;
+    return digits;
+}
+
+function isValidWaNumber(raw) {
+    return /^628[0-9]{8,12}$/.test(normalizeWaNumber(raw));
+}
+
+function isValidEmail(value) {
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(value || '').trim());
+}
+
+function isValidInstagram(value) {
+    return value === '' || /^@?[A-Za-z0-9._]{1,30}$/.test(value);
+}
+
+// Required-field messages name the fix. Fit answers are information only; nobody is rejected here.
+function validateTrialAnswers(a) {
+    const errors = {};
+    if (!a.contact_name) errors['f-contact'] = 'Isi nama kamu dulu ya.';
+    if (!isValidEmail(a.email)) errors['f-email'] = 'Isi email yang valid, misalnya nama@usaha.id.';
+    if (!a.business_name || a.business_name.length < 2) errors['f-name'] = 'Isi nama bisnismu dulu ya.';
+    if (!isValidWaNumber(a.whatsapp)) errors['f-wa'] = 'Tulis nomor WhatsApp yang valid, misalnya 0812xxxxxxxx.';
+    if (!a.segment) errors['f-segment'] = 'Pilih salah satu jenis bisnis.';
+    if (!a.team_size) errors['f-team'] = 'Pilih salah satu jawaban.';
+    if (!a.wa_numbers) errors['f-numbers'] = 'Pilih salah satu jawaban.';
+    if (!a.monthly_chats) errors['f-volume'] = 'Pilih salah satu jawaban.';
+    if (!isValidInstagram(a.instagram)) errors['f-ig'] = 'Tulis akun Instagram seperti @namaakun, atau kosongkan saja.';
+    return errors;
+}
+
 // DOM Content Loaded
 document.addEventListener('DOMContentLoaded', function() {
+    // WhatsApp door: set wa.me links BEFORE the smooth-scroll code below, which only binds to href="#..." links.
+    const waButtons = document.querySelectorAll('[data-wa-code]');
+    if (isWaNumberConfigured(PROSPEK_WA_NUMBER)) {
+        waButtons.forEach(btn => {
+            btn.href = buildWaUrl(PROSPEK_WA_NUMBER, btn.getAttribute('data-wa-code'), window.location.search);
+            btn.target = '_blank';
+            btn.rel = 'noopener noreferrer';
+            // Switch from the "Minta trial" fallback label to the WhatsApp wording.
+            const label = btn.getAttribute('data-wa-label');
+            if (label) btn.textContent = label;
+        });
+        // Elements that only make sense when WhatsApp is available stay hidden until then.
+        document.querySelectorAll('[data-wa-only]').forEach(el => { el.hidden = false; });
+    } else if (waButtons.length > 0) {
+        console.warn('PROSPEK_WA_NUMBER is still the placeholder; WhatsApp buttons fall back to the trial form.');
+    }
+
+    // Feature videos: only cards whose data-video-src is filled get a player. No autoplay, nothing preloaded.
+    document.querySelectorAll('.video-frame[data-video-src]').forEach(frame => {
+        const src = frame.getAttribute('data-video-src');
+        if (!src) return; // "Segera" placeholder stays
+        const video = document.createElement('video');
+        video.controls = true;
+        video.preload = 'none';
+        video.playsInline = true;
+        video.poster = frame.getAttribute('data-video-poster') || '';
+        video.src = src;
+        const card = frame.closest('.video-card');
+        const title = card ? card.querySelector('.video-title') : null;
+        if (title) video.setAttribute('aria-label', title.textContent);
+        frame.replaceChildren(video);
+    });
+
     // Mobile Navigation Toggle
     const navToggle = document.getElementById('nav-toggle');
     const navMenu = document.getElementById('nav-menu');
@@ -174,6 +275,103 @@ document.addEventListener('DOMContentLoaded', function() {
     if (currentYearSpan) {
         currentYearSpan.textContent = new Date().getFullYear();
     }
+
+    // ===== TRIAL REQUEST FORM =====
+    const trialForm = document.getElementById('trialForm');
+    if (trialForm) {
+        const successPanel = document.getElementById('trialSuccess');
+        const errorMessage = document.getElementById('trialError');
+        const errorWaLink = document.getElementById('trialErrorWa');
+        const submitButton = document.getElementById('trialSubmit');
+        const endpoint = trialForm.getAttribute('data-endpoint');
+
+        // Hidden campaign fields, cleaned like the WhatsApp door codes.
+        const pageParams = new URLSearchParams(window.location.search);
+        const utmFields = { utm_source: 'f-utm-source', utm_medium: 'f-utm-medium', utm_campaign: 'f-utm-campaign', utm_content: 'f-utm-content' };
+        Object.keys(utmFields).forEach(key => {
+            const field = document.getElementById(utmFields[key]);
+            if (field) field.value = cleanUtm(pageParams.get(key));
+        });
+        if (errorWaLink) errorWaLink.href = 'https://wa.me/' + PROSPEK_WA_NUMBER;
+
+        // fill_ms: time between the first focus in the form and the submit; read server-side as a bot signal.
+        let firstFocusAt = null;
+        trialForm.addEventListener('focusin', () => { if (firstFocusAt === null) firstFocusAt = Date.now(); });
+
+        const val = name => {
+            const el = trialForm.elements[name];
+            if (!el) return '';
+            if (el instanceof RadioNodeList) return el.value || '';
+            return (el.value || '').trim();
+        };
+        const clearError = id => {
+            const msg = document.getElementById('err-' + id);
+            if (msg) msg.textContent = '';
+            const input = document.getElementById(id);
+            if (input && input.tagName !== 'FIELDSET') input.removeAttribute('aria-invalid');
+        };
+        const showError = (id, text) => {
+            const msg = document.getElementById('err-' + id);
+            if (msg) msg.textContent = text;
+            const input = document.getElementById(id);
+            if (input && input.tagName !== 'FIELDSET') input.setAttribute('aria-invalid', 'true');
+        };
+
+        // Clear a field's error as soon as the person changes it.
+        trialForm.addEventListener('input', e => { if (e.target.id) clearError(e.target.id); if (e.target.name === 'segment') clearError('f-segment'); });
+        trialForm.addEventListener('change', e => { if (e.target.id) clearError(e.target.id); if (e.target.name === 'segment') clearError('f-segment'); });
+
+        trialForm.addEventListener('submit', async event => {
+            event.preventDefault();
+            const answers = {
+                contact_name: val('contact_name'),
+                email: val('email'),
+                business_name: val('business_name'),
+                whatsapp: normalizeWaNumber(val('whatsapp')),
+                segment: val('segment'),
+                team_size: val('team_size'),
+                monthly_chats: val('monthly_chats'),
+                wa_numbers: val('wa_numbers'),
+                instagram: val('instagram'),
+                how_found: val('how_found'),
+                utm_source: val('utm_source'),
+                utm_medium: val('utm_medium'),
+                utm_campaign: val('utm_campaign'),
+                utm_content: val('utm_content'),
+                src_code: val('src_code'),
+                page_url: window.location.href,
+                website: val('website'),
+                fill_ms: firstFocusAt === null ? 0 : Date.now() - firstFocusAt
+            };
+            ['f-contact', 'f-email', 'f-name', 'f-wa', 'f-segment', 'f-team', 'f-numbers', 'f-volume', 'f-ig'].forEach(clearError);
+            if (errorMessage) errorMessage.hidden = true;
+            const errors = validateTrialAnswers(answers);
+            const errorIds = Object.keys(errors);
+            if (errorIds.length > 0) {
+                errorIds.forEach(id => showError(id, errors[id]));
+                const first = document.getElementById(errorIds[0]);
+                const focusTarget = first && first.tagName === 'FIELDSET' ? first.querySelector('input') : first;
+                if (focusTarget) focusTarget.focus();
+                return;
+            }
+            if (!endpoint) return;
+            if (submitButton) submitButton.disabled = true;
+            try {
+                const response = await fetch(endpoint, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(answers)
+                });
+                if (!response.ok) throw new Error('HTTP ' + response.status);
+                trialForm.hidden = true;
+                if (successPanel) { successPanel.hidden = false; successPanel.focus(); }
+            } catch (err) {
+                if (errorMessage) errorMessage.hidden = false;
+                if (submitButton) submitButton.disabled = false;
+            }
+        });
+    }
+        // ===== END TRIAL REQUEST FORM =====
 
     // ===== REGISTRATION FORM VALIDATION =====
     const registrationForm = document.getElementById('registrationForm');
