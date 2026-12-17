@@ -588,3 +588,55 @@ h3 { font-size: 32px; line-height: 1.4; margin-bottom: 1.5rem; }
 .footer-legal a.active {
     color: var(--primary-color);
 }
+
+/* Content pages: guides and pricing (SEO pages) */
+.content-article h3 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 20px;
+    color: var(--heading-color);
+    font-weight: 700;
+    margin-top: 24px;
+    margin-bottom: 8px;
+}
+
+.content-article a:not(.btn) {
+    color: var(--primary-color);
+    text-decoration: underline;
+}
+
+.content-table-wrap {
+    overflow-x: auto;
+    margin-bottom: 24px;
+}
+
+.content-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--text-color);
+}
+
+.content-table th,
+.content-table td {
+    text-align: left;
+    padding: 10px 12px;
+    border-bottom: 1px solid #E5E7EB;
+    vertical-align: top;
+}
+
+.content-table th {
+    font-weight: 600;
+    color: var(--heading-color);
+    background: #F3F4F6;
+}
+
+.content-cta {
+    margin-top: 32px;
+}
+
+.pricing.pricing-page {
+    padding-top: 56px;
+    padding-bottom: 24px;
+}
