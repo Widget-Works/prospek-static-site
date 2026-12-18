@@ -175,6 +175,28 @@ document.addEventListener('DOMContentLoaded', function() {
         currentYearSpan.textContent = new Date().getFullYear();
     }
 
+    // ===== SIGNUP SOURCE (first landing of this visit, kept for /register) =====
+    const SOURCE_KEY = 'prospek_signup_source';
+    const readSource = () => {
+        try { return JSON.parse(sessionStorage.getItem(SOURCE_KEY)) || null; } catch (e) { return null; }
+    };
+    if (!readSource()) {
+        const params = new URLSearchParams(window.location.search);
+        let referrerHost = '';
+        try { referrerHost = document.referrer ? new URL(document.referrer).hostname : ''; } catch (e) { referrerHost = ''; }
+        if (referrerHost === window.location.hostname) referrerHost = '';
+        const source = {
+            utm_source: params.get('utm_source') || '',
+            utm_medium: params.get('utm_medium') || '',
+            utm_campaign: params.get('utm_campaign') || '',
+            utm_content: params.get('utm_content') || '',
+            click_id_type: params.has('fbclid') ? 'fbclid' : (params.has('gclid') ? 'gclid' : ''),
+            referrer: referrerHost,
+            landing_page: window.location.pathname,
+        };
+        try { sessionStorage.setItem(SOURCE_KEY, JSON.stringify(source)); } catch (e) { /* storage blocked: send empty source */ }
+    }
+
     // ===== REGISTRATION FORM VALIDATION =====
     const registrationForm = document.getElementById('registrationForm');
 
@@ -385,6 +407,7 @@ document.addEventListener('DOMContentLoaded', function() {
                         phone: phoneInput.value.trim(),
                         account_name: accountNameInput.value.trim(),
                         user_name: userNameInput.value.trim(),
+                        ...(readSource() || {}),
                     };
 
                     const response = await fetch(WEBHOOK_URL, {
